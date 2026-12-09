@@ -8,7 +8,7 @@ import { useCart } from "./cart-provider";
 import { cn } from "@/lib/utils";
 
 const tabs = [
-  { href: "/", label: "Home", match: (p: string) => p === "/", Icon: House },
+  { href: "/", label: "Home", match: (p: string) => p === "/", Icon: House, featured: false },
   {
     href: "/shop",
     label: "Shop",
@@ -17,6 +17,7 @@ const tabs = [
         p === s || p.startsWith(`${s}/`) || p.startsWith(`${s}?`),
       ) || p.startsWith("/product/"),
     Icon: Search,
+    featured: false,
   },
   { href: "/request", label: "Request", match: (p: string) => p.startsWith("/request"), Icon: Plus, featured: true },
   {
@@ -24,6 +25,7 @@ const tabs = [
     label: "Cart",
     match: (p: string) => p.startsWith("/cart") || p.startsWith("/checkout"),
     Icon: ShoppingBag,
+    featured: false,
   },
   {
     href: "/account",
@@ -31,6 +33,7 @@ const tabs = [
     match: (p: string) =>
       p.startsWith("/account") || p.startsWith("/login") || p.startsWith("/register") || p.startsWith("/help"),
     Icon: User,
+    featured: false,
   },
 ] as const;
 
