@@ -1,0 +1,16 @@
+---
+description: Always show Developed by Kaytech Africa credit in layout chrome
+alwaysApply: true
+---
+
+# Kaytech Africa credit
+
+Every project must include a visible footer (or equivalent chrome) credit:
+
+Developed by [Kaytech Africa](https://www.kaytechafrica.com)
+
+- **Kaytech Africa** is a hyperlink to `https://www.kaytechafrica.com`
+- Open in a new tab with `rel="noreferrer"`
+- Add it on public sites, admin panels, and any other layout chrome
+- Keep it when restyling or replacing footers
+- Use `components/kaytech-credit.tsx` instead of duplicating the markup
