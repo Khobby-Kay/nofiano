@@ -37,8 +37,8 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
   const page = pages[slug];
   if (!page) notFound();
   return (
-    <div className="container-page max-w-3xl py-14">
-      <h1 className="display text-5xl">{page.title}</h1>
+    <div className="container-page max-w-3xl py-8 md:py-14">
+      <h1 className="text-2xl font-extrabold md:text-5xl">{page.title}</h1>
       <p className="mt-6 text-muted">{page.body}</p>
     </div>
   );

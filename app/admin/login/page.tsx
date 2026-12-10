@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { KaytechCredit } from "@/components/kaytech-credit";
+import { Logo } from "@/components/brand";
 
 export default function AdminLoginPage() {
   const [error, setError] = useState<string | null>(null);
@@ -30,8 +31,8 @@ export default function AdminLoginPage() {
   return (
     <div className="grid min-h-dvh place-items-center bg-[#f4f6f8] px-4">
       <div className="w-full max-w-md rounded-2xl border border-[#eef0f2] bg-white p-8 shadow-sm">
-        <p className="text-[22px] font-extrabold lowercase tracking-tight text-brand">nofiano</p>
-        <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9aa0a6]">
+        <Logo withTagline />
+        <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9aa0a6]">
           Powered by Kaytech Africa
         </p>
         <h1 className="mt-6 text-2xl font-semibold text-[#2b2f33]">Seller Center</h1>

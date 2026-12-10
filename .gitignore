@@ -12,3 +12,5 @@ prisma/dev.db-journal
 next-env.d.ts
 .vercel
 .DS_Store
+tmp-brand.pdf
+tmp-brand-pages

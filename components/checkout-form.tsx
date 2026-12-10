@@ -81,13 +81,13 @@ export function CheckoutForm({
   return (
     <form onSubmit={onSubmit} className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
       <div className="space-y-5">
-        <div className="card space-y-3 p-5">
+        <div className="card space-y-3 p-4 sm:p-5">
           <h2 className="font-medium">Contact</h2>
           <input name="name" required defaultValue={user?.name ?? ""} placeholder="Full name" />
           <input name="email" type="email" required defaultValue={user?.email ?? ""} placeholder="Email" />
           <input name="phone" required defaultValue={user?.phone ?? ""} placeholder="Phone / WhatsApp" />
         </div>
-        <div className="card space-y-3 p-5">
+        <div className="card space-y-3 p-4 sm:p-5">
           <h2 className="font-medium">Delivery</h2>
           <select value={method} onChange={(e) => setMethod(e.target.value as typeof method)}>
             <option value="LOCAL_DELIVERY">Local delivery</option>

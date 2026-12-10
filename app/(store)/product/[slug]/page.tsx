@@ -89,7 +89,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   );
 
   return (
-    <div className="container-page py-4 md:py-8">
+    <div className="container-page py-0 md:py-8 max-md:!w-full">
       <RecentlyViewedTracker slug={product.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ProductDesk
@@ -129,7 +129,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         }}
       />
       {related.length > 0 ? (
-        <section className="mt-8 rounded-2xl border border-[#eef0f2] bg-white p-4 shadow-sm sm:p-6">
+        <section className="mt-6 rounded-2xl border border-[#eef0f2] bg-white p-4 shadow-sm max-md:mx-3 max-md:mb-24 sm:p-6 md:mt-8">
           <h2 className="text-lg font-semibold text-[#2b2f33]">Customers also viewed</h2>
           <div className="product-grid mt-3">
             {related.map((p) => (

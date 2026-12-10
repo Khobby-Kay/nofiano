@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PhotoHero } from "@/components/photo-hero";
 
 export const metadata = {
   title: "Sell on Nofiano",
@@ -7,12 +8,14 @@ export const metadata = {
 
 export default function SellPage() {
   return (
-    <div className="container-page max-w-3xl py-10">
-      <h1 className="text-3xl font-extrabold">Sell on Nofiano</h1>
-      <p className="mt-3 text-muted">
-        Reach shoppers who already buy electronics, fashion, farm produce and branded merch in one place.
-      </p>
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
+    <div>
+      <PhotoHero image="/brand/photos/cap-transit.jpg" kicker="Partners" title="Sell on Nofiano">
+        <p className="mt-3 max-w-xl text-white/90">
+          Reach shoppers who already buy electronics, fashion, farm produce and branded merch in one place.
+        </p>
+      </PhotoHero>
+      <div className="container-page max-w-3xl py-8 md:py-10">
+      <div className="grid gap-4 md:grid-cols-3">
         {[
           ["Marketplace sellers", "List ready-stock products with Nofiano fulfilment."],
           ["Farm partners", "Supply poultry, vegetables and fruit into Farm Fresh slots."],
@@ -31,6 +34,7 @@ export default function SellPage() {
         </Link>
         .
       </p>
+      </div>
     </div>
   );
 }

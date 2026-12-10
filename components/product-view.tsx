@@ -89,7 +89,7 @@ export function ProductView({ product, details }: { product: Product; details?: 
             </p>
           )}
         </div>
-        <div className="sticky-buy mt-6">
+        <div className="mt-6">
           <AddToCart
             product={product}
             variantId={variantId}

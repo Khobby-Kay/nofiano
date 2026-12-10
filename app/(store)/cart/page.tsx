@@ -35,7 +35,7 @@ export default function CartPage() {
                 {item.image && <Image src={item.image} alt="" fill className="object-cover" />}
               </div>
               <div className="min-w-0 flex-1">
-                <Link href={`/product/${item.slug}`} className="font-medium">
+                <Link href={`/product/${item.slug}`} className="line-clamp-2 font-medium">
                   {item.name}
                 </Link>
                 <p className="text-sm text-muted">
@@ -45,7 +45,7 @@ export default function CartPage() {
                 {item.estimatedArrival && (
                   <p className="text-xs text-muted">Arrival {item.estimatedArrival}</p>
                 )}
-                <div className="mt-2 flex items-center gap-3">
+                <div className="mt-2 flex flex-wrap items-center gap-3">
                   <input
                     className="w-20"
                     type="number"
@@ -56,9 +56,10 @@ export default function CartPage() {
                   <button className="text-sm text-brand" onClick={() => remove(item.productId, item.variantId)}>
                     Remove
                   </button>
+                  <p className="ml-auto text-sm font-bold sm:hidden">{formatMoney(item.unitPricePesewas * item.quantity)}</p>
                 </div>
               </div>
-              <div className="text-right text-sm">
+              <div className="hidden text-right text-sm sm:block">
                 <p className="font-bold">{formatMoney(item.unitPricePesewas * item.quantity)}</p>
                 {item.paymentModel !== "FULL" && (
                   <p className="text-muted">Due now {formatMoney(lineDue(item))}</p>

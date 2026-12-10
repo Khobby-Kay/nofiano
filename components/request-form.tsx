@@ -23,7 +23,7 @@ export function RequestForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="card space-y-4 p-6">
+    <form onSubmit={onSubmit} className="space-y-4">
       <div className="grid gap-4 md:grid-cols-2">
         <input name="customerName" required placeholder="Full name" />
         <input name="email" type="email" required placeholder="Email" />

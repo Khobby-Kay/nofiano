@@ -121,45 +121,46 @@ export default async function HomePage() {
           </Link>
           <Link href="/sell" className="flex flex-1 flex-col justify-between rounded bg-white p-4 shadow-sm">
             <p className="text-xs font-bold uppercase text-brand">Sell on Nofiano</p>
-            <p className="text-sm font-semibold">Reach customers across Ghana</p>
+            <p className="text-sm font-semibold">Open your shop today</p>
           </Link>
           <Link href="/request" className="flex flex-1 flex-col justify-between rounded bg-brand p-4 text-white shadow-sm">
-            <p className="text-xs font-bold uppercase">Can&apos;t find it?</p>
-            <p className="text-sm font-semibold">We&apos;ll source it for you</p>
+            <p className="text-xs font-bold uppercase">Global Sourcing</p>
+            <p className="text-sm font-semibold">If it exists, we can get it</p>
           </Link>
         </div>
       </div>
 
       <section className="mt-3 overflow-hidden rounded bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-brand px-3 py-2.5 text-white sm:gap-3 sm:px-4 sm:py-3">
-          <div>
-            <h2 className="text-base font-bold uppercase sm:text-lg">Flash Sales</h2>
-            <p className="text-[11px] text-white/80 sm:text-xs">Time left</p>
-          </div>
+        <div className="flex items-center gap-2 bg-brand px-3 py-2 text-white sm:gap-3 sm:px-4 sm:py-3">
+          <h2 className="shrink-0 text-sm font-bold uppercase sm:text-lg">Flash Sales</h2>
           <FlashCountdown endIso={end.toISOString()} />
-          <Link href="/flash-sales" className="text-sm font-semibold underline">
-            See All
+          <Link href="/flash-sales" className="ml-auto shrink-0 text-xs font-semibold underline sm:text-sm">
+            See all
           </Link>
         </div>
-        <div className="product-grid p-2">
+        <div className="product-grid p-1.5 sm:p-2">
           {flash.map((p) => (
             <ProductCard key={p.id} product={withRating(p)} />
           ))}
         </div>
       </section>
 
-      <section className="mt-3 rounded bg-white p-4">
-        <h2 className="text-base font-bold sm:text-lg">Shop from our collections</h2>
-        <div className="mt-3 grid grid-cols-4 gap-2 sm:mt-4 sm:gap-3 md:grid-cols-8">
+      <section className="mt-3 rounded bg-white px-3 py-3 sm:p-4">
+        <h2 className="text-sm font-bold sm:text-lg">Shop from our collections</h2>
+        <div className="mt-3 flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-8 md:gap-3 md:overflow-visible">
           {categoryIcons.map((c) => {
             const Icon = c.icon;
             const href = "href" in c && c.href ? c.href : `/shop?category=${c.slug}`;
             return (
-              <Link key={c.slug} href={href} className="flex flex-col items-center gap-1.5 rounded p-1 text-center sm:gap-2 sm:p-2 hover:shadow">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-[#feefde] text-brand sm:h-12 sm:w-12">
+              <Link
+                key={c.slug}
+                href={href}
+                className="flex w-[4.4rem] shrink-0 flex-col items-center gap-1.5 text-center md:w-auto md:p-2"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-[#feefde] text-brand">
                   <Icon size={20} />
                 </span>
-                <span className="text-[11px] sm:text-xs">{c.label}</span>
+                <span className="text-[11px] leading-tight">{c.label}</span>
               </Link>
             );
           })}
@@ -167,13 +168,13 @@ export default async function HomePage() {
       </section>
 
       <section className="mt-3 overflow-hidden rounded bg-white">
-        <div className="flex items-center justify-between border-b border-line px-4 py-3">
-          <h2 className="text-lg font-bold">Top deals</h2>
-          <Link href="/deals" className="text-sm font-semibold text-brand">
-            See All
+        <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-2.5 sm:px-4 sm:py-3">
+          <h2 className="min-w-0 truncate text-sm font-bold sm:text-lg">Top deals</h2>
+          <Link href="/deals" className="shrink-0 text-xs font-semibold text-brand sm:text-sm">
+            See all
           </Link>
         </div>
-        <div className="product-grid p-2">
+        <div className="product-grid p-1.5 sm:p-2">
           {featured.map((p) => (
             <ProductCard key={p.id} product={withRating(p)} />
           ))}
@@ -181,16 +182,16 @@ export default async function HomePage() {
       </section>
 
       <section className="mt-3 overflow-hidden rounded bg-white">
-        <div className="flex items-center justify-between bg-[#feefde] px-4 py-3">
-          <div>
-            <h2 className="text-lg font-bold">Branding & print</h2>
-            <p className="text-xs text-muted">Shirts, cups, bags — screen, DTG, embroidery, sublimation</p>
+        <div className="flex items-center justify-between gap-3 bg-[#feefde] px-3 py-2.5 sm:px-4 sm:py-3">
+          <div className="min-w-0">
+            <h2 className="truncate text-sm font-bold sm:text-lg">Branding & print</h2>
+            <p className="truncate text-[11px] text-muted sm:text-xs">Shirts, cups, bags — screen, DTG, embroidery</p>
           </div>
-          <Link href="/branding" className="text-sm font-semibold text-brand">
-            See All
+          <Link href="/branding" className="shrink-0 text-xs font-semibold text-brand sm:text-sm">
+            See all
           </Link>
         </div>
-        <div className="product-grid p-2">
+        <div className="product-grid p-1.5 sm:p-2">
           {branding.map((p) => (
             <ProductCard key={p.id} product={withRating(p)} />
           ))}
@@ -198,13 +199,13 @@ export default async function HomePage() {
       </section>
 
       <section className="mt-3 overflow-hidden rounded bg-white">
-        <div className="flex items-center justify-between bg-farm px-4 py-3 text-white">
-          <h2 className="text-lg font-bold">Farm Fresh</h2>
-          <Link href="/farm-fresh" className="text-sm font-semibold underline">
-            See All
+        <div className="flex items-center justify-between gap-3 bg-farm px-3 py-2.5 text-white sm:px-4 sm:py-3">
+          <h2 className="min-w-0 truncate text-sm font-bold sm:text-lg">Farm Fresh</h2>
+          <Link href="/farm-fresh" className="shrink-0 text-xs font-semibold underline sm:text-sm">
+            See all
           </Link>
         </div>
-        <div className="product-grid p-2">
+        <div className="product-grid p-1.5 sm:p-2">
           {farm.map((p) => (
             <ProductCard key={p.id} product={withRating(p)} />
           ))}
@@ -212,13 +213,13 @@ export default async function HomePage() {
       </section>
 
       <section className="mt-3 overflow-hidden rounded bg-white">
-        <div className="flex items-center justify-between px-4 py-3">
-          <h2 className="text-lg font-bold">Pre-order the next shipment</h2>
-          <Link href="/pre-order" className="text-sm font-semibold text-brand">
-            See All
+        <div className="flex items-center justify-between gap-3 px-3 py-2.5 sm:px-4 sm:py-3">
+          <h2 className="min-w-0 truncate text-sm font-bold sm:text-lg">Pre-order the next shipment</h2>
+          <Link href="/pre-order" className="shrink-0 text-xs font-semibold text-brand sm:text-sm">
+            See all
           </Link>
         </div>
-        <div className="product-grid p-2">
+        <div className="product-grid p-1.5 sm:p-2">
           {preorders.map((p) => (
             <ProductCard key={p.id} product={withRating(p)} />
           ))}

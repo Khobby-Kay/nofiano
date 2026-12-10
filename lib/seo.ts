@@ -1,9 +1,9 @@
 export const site = {
   name: "Nofiano",
-  tagline: "Online shopping in Ghana | Electronics, Fashion, Farm Fresh & Branding",
+  tagline: "Global Sourcing",
   url: process.env.APP_URL || "http://localhost:3000",
   description:
-    "Shop electronics, phones, fashion, home, Farm Fresh produce, custom branding and international pre-orders on Nofiano. Ghana delivery, Paystack payments, and Request Anything sourcing.",
+    "Ghana marketplace with Global Sourcing. Shop electronics, phones, fashion, home, Farm Fresh produce, custom branding and international pre-orders on Nofiano. Paystack payments and Request Anything.",
 };
 
 export function absoluteUrl(path = "/") {

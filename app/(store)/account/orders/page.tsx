@@ -12,10 +12,10 @@ export default async function OrdersPage() {
     orderBy: { createdAt: "desc" },
   });
   return (
-    <div className="container-page py-10">
-      <h1 className="display text-4xl">My orders</h1>
-      <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
-        <table className="w-full text-sm">
+    <div className="container-page py-5 md:py-10">
+      <h1 className="text-2xl font-extrabold md:text-4xl">My orders</h1>
+      <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white">
+        <table className="w-full min-w-[520px] text-sm">
           <thead className="bg-sand text-left">
             <tr>
               <th className="p-3">Reference</th>

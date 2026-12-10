@@ -15,14 +15,14 @@ export const STORE_THEMES: StoreTheme[] = [
   {
     id: "marketplace",
     name: "Marketplace Sun",
-    tagline: "Jumia-style orange shop",
-    headline: "Shop Ghana today",
+    tagline: "Global Sourcing",
+    headline: "Global Sourcing",
     mood: "light",
     canvas: "#f4f6f8",
     header: "#ffffff",
     panel: "#fff7ed",
-    image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80",
-    colors: ["#f68b1e", "#ef4444", "#0f172a", "#16813d", "#2563eb"],
+    image: "/brand/photos/banners.jpg",
+    colors: ["#ff7d24", "#ef4444", "#0f182c", "#16813d", "#2563eb"],
   },
   {
     id: "harvest",
@@ -33,8 +33,8 @@ export const STORE_THEMES: StoreTheme[] = [
     canvas: "#f4f7f2",
     header: "#ffffff",
     panel: "#ecfdf3",
-    image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80",
-    colors: ["#16813d", "#365314", "#ca8a04", "#f68b1e", "#0f172a"],
+    image: "/farm/chicken/free-range.jpg",
+    colors: ["#16813d", "#365314", "#ca8a04", "#ff7d24", "#0f182c"],
   },
   {
     id: "studio",
@@ -45,7 +45,7 @@ export const STORE_THEMES: StoreTheme[] = [
     canvas: "#f8f5f2",
     header: "#ffffff",
     panel: "#fff1e6",
-    image: "https://images.unsplash.com/photo-1523381295812-3d2686fc2497?auto=format&fit=crop&w=800&q=80",
+    image: "/brand/photos/tee-hanger.jpg",
     colors: ["#f97316", "#fb7185", "#111827", "#eab308", "#7c3aed"],
   },
   {
@@ -57,8 +57,8 @@ export const STORE_THEMES: StoreTheme[] = [
     canvas: "#f3f7fb",
     header: "#ffffff",
     panel: "#e0f2fe",
-    image: "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=800&q=80",
-    colors: ["#0ea5e9", "#0369a1", "#f59e0b", "#111827", "#f68b1e"],
+    image: "/brand/photos/cap-transit.jpg",
+    colors: ["#0ea5e9", "#0369a1", "#f59e0b", "#111827", "#ff7d24"],
   },
   {
     id: "linen",
@@ -69,8 +69,8 @@ export const STORE_THEMES: StoreTheme[] = [
     canvas: "#f7f4ef",
     header: "#ffffff",
     panel: "#f3efe6",
-    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80",
-    colors: ["#d97706", "#b45309", "#44403c", "#0d9488", "#f68b1e"],
+    image: "/brand/photos/envelope.jpg",
+    colors: ["#d97706", "#b45309", "#44403c", "#0d9488", "#ff7d24"],
   },
   {
     id: "botanical",
@@ -81,8 +81,8 @@ export const STORE_THEMES: StoreTheme[] = [
     canvas: "#f3f6f1",
     header: "#ffffff",
     panel: "#ecfccb",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
-    colors: ["#4d7c0f", "#365314", "#a16207", "#166534", "#f68b1e"],
+    image: "/farm/chicken/layers.jpg",
+    colors: ["#4d7c0f", "#365314", "#a16207", "#166534", "#ff7d24"],
   },
   {
     id: "night",
@@ -93,8 +93,8 @@ export const STORE_THEMES: StoreTheme[] = [
     canvas: "#111111",
     header: "#0b0b0b",
     panel: "#1c1917",
-    image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
-    colors: ["#f68b1e", "#f59e0b", "#fafafa", "#22c55e", "#fb7185"],
+    image: "/brand/photos/banners.jpg",
+    colors: ["#ff7d24", "#f59e0b", "#fafafa", "#22c55e", "#fb7185"],
   },
   {
     id: "goldstreet",
@@ -105,8 +105,8 @@ export const STORE_THEMES: StoreTheme[] = [
     canvas: "#0c0c0c",
     header: "#000000",
     panel: "#171717",
-    image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80",
-    colors: ["#d4af37", "#f68b1e", "#fafafa", "#b45309", "#78716c"],
+    image: "/brand/photos/phones.jpg",
+    colors: ["#d4af37", "#ff7d24", "#fafafa", "#b45309", "#78716c"],
   },
   {
     id: "berry",
@@ -117,8 +117,8 @@ export const STORE_THEMES: StoreTheme[] = [
     canvas: "#fdf4f8",
     header: "#ffffff",
     panel: "#fce7f3",
-    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
-    colors: ["#ec4899", "#f43f5e", "#111827", "#f68b1e", "#8b5cf6"],
+    image: "/brand/photos/tee-worn.jpg",
+    colors: ["#ec4899", "#f43f5e", "#111827", "#ff7d24", "#8b5cf6"],
   },
   {
     id: "motor",
@@ -129,14 +129,14 @@ export const STORE_THEMES: StoreTheme[] = [
     canvas: "#eef1f4",
     header: "#ffffff",
     panel: "#e2e8f0",
-    image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80",
-    colors: ["#1d4ed8", "#0f172a", "#f68b1e", "#64748b", "#16a34a"],
+    image: "/brand/photos/billboard.jpg",
+    colors: ["#1d4ed8", "#0f172a", "#ff7d24", "#64748b", "#16a34a"],
   },
 ];
 
 export type ThemeChoice = { id: string; color: string };
 
-export const DEFAULT_THEME: ThemeChoice = { id: "marketplace", color: "#f68b1e" };
+export const DEFAULT_THEME: ThemeChoice = { id: "marketplace", color: "#ff7d24" };
 
 export function resolveTheme(choice?: Partial<ThemeChoice> | null) {
   const theme = STORE_THEMES.find((t) => t.id === choice?.id) ?? STORE_THEMES[0];

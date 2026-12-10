@@ -13,7 +13,7 @@ export default async function PaymentsPage() {
   });
   return (
     <div className="container-page py-10">
-      <h1 className="display text-4xl">Payment history</h1>
+      <h1 className="text-2xl font-extrabold md:text-4xl">Payment history</h1>
       <ul className="mt-6 space-y-3">
         {payments.map((p) => (
           <li key={p.id} className="card flex justify-between p-4 text-sm">

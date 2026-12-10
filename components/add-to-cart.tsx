@@ -113,8 +113,8 @@ export function AddToCart({
 
   return (
     <div className="space-y-4">
-      {product.variants.length > 0 && pictured && !hideVariants && (
-        <div>
+      {product.variants.length > 0 && pictured && (
+        <div className={cn(hideVariants && "md:hidden")}>
           <p className="text-sm font-medium">Variation · {variant?.name}</p>
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {product.variants.map((v) => (
@@ -142,8 +142,8 @@ export function AddToCart({
           </div>
         </div>
       )}
-      {product.variants.length > 0 && !pictured && !hideVariants && (
-        <label className="block text-sm">
+      {product.variants.length > 0 && !pictured && (
+        <label className={cn("block text-sm", hideVariants && "md:hidden")}>
           Variation
           <select className="mt-1" value={variantId} onChange={(e) => setVariantId(e.target.value)}>
             {product.variants.map((v) => (
@@ -169,9 +169,20 @@ export function AddToCart({
           Deposit due now ({product.depositPercent}%): <strong>{formatMoney(due)}</strong>
         </p>
       )}
-      <button disabled={!canBuy} onClick={onAdd} className="btn btn-primary w-full">
-        {added ? "Added to cart" : product.channel === "PRE_ORDER" ? "Pre-order now" : "Add to cart"}
-      </button>
+      <div className="hidden md:block">
+        <button disabled={!canBuy} onClick={onAdd} className="btn btn-primary w-full">
+          {added ? "Added to cart" : product.channel === "PRE_ORDER" ? "Pre-order now" : "Add to cart"}
+        </button>
+      </div>
+      <div className="sticky-buy">
+        <div className="min-w-0">
+          <p className="truncate text-[11px] text-muted">{variant?.name || product.name}</p>
+          <p className="text-base font-extrabold leading-none">{formatMoney(due)}</p>
+        </div>
+        <button disabled={!canBuy} onClick={onAdd} className="btn btn-primary min-h-11 flex-1">
+          {added ? "Added" : product.channel === "PRE_ORDER" ? "Pre-order" : "Add to cart"}
+        </button>
+      </div>
     </div>
   );
 }

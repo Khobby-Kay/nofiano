@@ -19,8 +19,8 @@ export default async function CheckoutPage() {
     : null;
 
   return (
-    <div className="container-page py-5 md:py-10">
-      <h1 className="text-2xl font-extrabold">Checkout</h1>
+    <div className="container-page py-4 md:py-10">
+      <h1 className="text-xl font-extrabold md:text-2xl">Checkout</h1>
       <p className="mt-2 max-w-2xl text-muted">
         Guest checkout is available. Ready-stock, pre-order and Farm Fresh items stay on one parent
         order, with separate fulfilment groups.

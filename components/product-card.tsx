@@ -47,8 +47,8 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           <span className="badge absolute left-2 top-2 bg-farm text-white">Farm</span>
         )}
       </div>
-      <div className="space-y-1 p-2.5">
-        <h3 className="line-clamp-2 min-h-9 text-[12px] leading-snug sm:min-h-10 sm:text-[13px]">{product.name}</h3>
+      <div className="space-y-0.5 p-2 sm:space-y-1 sm:p-2.5">
+        <h3 className="line-clamp-2 min-h-8 text-[12px] leading-snug sm:min-h-10 sm:text-[13px]">{product.name}</h3>
         <p className="text-[15px] font-bold sm:text-base">{formatMoney(product.pricePesewas)}</p>
         {product.compareAtPesewas && product.compareAtPesewas > product.pricePesewas && (
           <p className="text-xs text-muted line-through">{formatMoney(product.compareAtPesewas)}</p>

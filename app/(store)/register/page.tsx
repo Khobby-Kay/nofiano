@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import { Logo } from "@/components/brand";
 
 export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
@@ -30,7 +31,8 @@ export default function RegisterPage() {
   return (
     <div className="container-page max-w-md py-8 md:py-12">
       <div className="card p-6">
-        <h1 className="text-2xl font-extrabold">Create your Nofiano account</h1>
+        <Logo withTagline />
+        <h1 className="mt-6 text-2xl font-extrabold">Create your Nofiano account</h1>
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
           <input name="name" required placeholder="Full name" />
           <input name="email" type="email" required placeholder="Email" />

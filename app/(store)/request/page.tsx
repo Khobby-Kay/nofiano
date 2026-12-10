@@ -22,7 +22,7 @@ export default function RequestPage() {
           <li>4. Approve, pay, and we source</li>
         </ol>
       </div>
-      <div className="card p-6">
+      <div className="card p-4 sm:p-6">
         <RequestForm />
       </div>
     </div>

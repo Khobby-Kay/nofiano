@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { ProductCard } from "@/components/product-card";
+import { PhotoHero } from "@/components/photo-hero";
 import { avgRating, formatDate } from "@/lib/utils";
 
 export const metadata = {
@@ -26,15 +27,15 @@ export default async function FarmFreshPage() {
 
   return (
     <div>
-      <section className="bg-farm text-white">
-        <div className="container-page py-6 md:py-10">
-          <p className="text-xs font-bold uppercase tracking-widest">Farm Fresh · like a grocery aisle, from the farm</p>
-          <h1 className="mt-2 text-4xl font-extrabold">Chicken, fruits and vegetables on a real schedule.</h1>
-          <p className="mt-3 max-w-xl text-white/85">
-            Independent stock from import shipments. Wednesday or Friday delivery, or Saturday farm collection.
-          </p>
-        </div>
-      </section>
+      <PhotoHero
+        image="/farm/chicken/free-range.jpg"
+        kicker="Farm Fresh · from the farm"
+        title="Chicken, fruits and vegetables on a real schedule."
+      >
+        <p className="mt-3 max-w-xl text-white/85">
+          Independent stock from import shipments. Wednesday or Friday delivery, or Saturday farm collection.
+        </p>
+      </PhotoHero>
       <div className="container-page py-6">
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           {categories.map((c) => (

@@ -67,21 +67,26 @@ export function Header({ userName }: { userName?: string | null }) {
       </div>
 
       <div className="border-b border-black/5 bg-white/80 backdrop-blur-xl md:bg-white md:shadow-sm">
-        <div className="flex items-center gap-2 px-3 py-2 md:hidden">
+        <div className="flex items-center gap-1 px-2 py-1.5 md:hidden">
           <button
-            className="grid h-11 w-11 place-items-center rounded-full active:bg-sand"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full active:bg-sand"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
           >
             <Menu size={22} />
           </button>
-          <Logo className="flex-1 justify-center" />
+          <Logo compact className="min-w-0 flex-1 items-center" />
           <Link
-            href="/account/wishlist"
-            className="grid h-11 w-11 place-items-center rounded-full active:bg-sand"
-            aria-label="Saved items"
+            href="/cart"
+            className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full active:bg-sand"
+            aria-label="Cart"
           >
-            <Heart size={22} />
+            <ShoppingCart size={22} />
+            {count > 0 && (
+              <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[9px] font-bold text-white">
+                {count > 9 ? "9+" : count}
+              </span>
+            )}
           </Link>
         </div>
         <form onSubmit={search} className="px-3 pb-2 md:hidden">
@@ -202,15 +207,29 @@ export function Header({ userName }: { userName?: string | null }) {
       {open && (
         <div className="fixed inset-0 z-50 bg-ink/40" onClick={() => setOpen(false)}>
           <div
-            className="h-full w-[min(20rem,86vw)] overflow-y-auto bg-white p-5 pt-[max(1.25rem,env(safe-area-inset-top))]"
+            className="h-full w-[min(20rem,86vw)] overflow-y-auto bg-white p-5 pb-[calc(var(--tab-h)+var(--safe-bottom)+1.25rem)] pt-[max(1.25rem,env(safe-area-inset-top))]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <Logo />
+              <Logo compact />
               <button className="grid h-11 w-11 place-items-center" onClick={() => setOpen(false)} aria-label="Close menu">
                 <X />
               </button>
             </div>
+            <nav className="mt-5 grid grid-cols-2 gap-2 text-sm font-semibold">
+              <Link href={userName ? "/account" : "/login"} className="rounded-xl bg-sand px-3 py-3" onClick={() => setOpen(false)}>
+                {userName ? "Account" : "Sign in"}
+              </Link>
+              <Link href="/account/wishlist" className="rounded-xl bg-sand px-3 py-3" onClick={() => setOpen(false)}>
+                Saved
+              </Link>
+              <Link href="/sell" className="rounded-xl bg-sand px-3 py-3" onClick={() => setOpen(false)}>
+                Sell
+              </Link>
+              <Link href="/help" className="rounded-xl bg-sand px-3 py-3" onClick={() => setOpen(false)}>
+                Help
+              </Link>
+            </nav>
             <p className="mt-6 text-xs font-bold uppercase text-muted">Categories</p>
             <nav className="mt-3 grid gap-1 text-sm">
               {cats.map(([label, href]) => (

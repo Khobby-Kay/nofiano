@@ -17,7 +17,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#f68b1e" },
+    { media: "(prefers-color-scheme: dark)", color: "#ff7d24" },
   ],
   colorScheme: "light",
   interactiveWidget: "resizes-content",
@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Nofiano | Online Shopping in Ghana",
+    default: "Nofiano | Global Sourcing",
     template: "%s | Nofiano",
   },
   description: site.description,

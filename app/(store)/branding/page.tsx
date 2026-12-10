@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { ProductCard } from "@/components/product-card";
 import { BrandingConfigurator } from "@/components/branding-configurator";
+import { PhotoHero } from "@/components/photo-hero";
 import { PRINT_METHODS } from "@/lib/branding";
 import { avgRating } from "@/lib/utils";
 
@@ -23,16 +24,16 @@ export default async function BrandingPage() {
 
   return (
     <div>
-      <section className="bg-brand text-white">
-        <div className="container-page py-10">
-          <p className="text-xs font-bold uppercase tracking-widest">Nofiano Branding</p>
-          <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl md:text-5xl">Branded shirts, cups and equipment.</h1>
-          <p className="mt-3 max-w-2xl text-white/90">
-            Print your logo on apparel and merch. Pick the item, choose the print type, tell us the artwork —
-            we produce and deliver in Ghana.
-          </p>
-        </div>
-      </section>
+      <PhotoHero
+        image="/brand/photos/banners.jpg"
+        kicker="Nofiano Branding"
+        title="Branded shirts, cups and equipment."
+      >
+        <p className="mt-3 max-w-2xl text-white/90">
+          Print your logo on apparel and merch. Pick the item, choose the print type, tell us the artwork —
+          we produce and deliver in Ghana.
+        </p>
+      </PhotoHero>
       <div className="container-page grid gap-6 py-6 lg:grid-cols-[1fr_380px]">
         <div>
           <h2 className="text-xl font-bold">Print types</h2>

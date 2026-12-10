@@ -13,8 +13,9 @@ function Preview({ theme, color }: { theme: StoreTheme; color: string }) {
       style={{ background: theme.canvas, color: dark ? "#fafafa" : "#1f2937" }}
     >
       <div className="flex h-6 items-center justify-between px-2 text-[8px]" style={{ background: theme.header }}>
-        <span className="font-extrabold lowercase" style={{ color }}>
-          nofiano
+        <span className="flex items-center gap-1 font-extrabold uppercase tracking-tight" style={{ color: "#0F182C" }}>
+          NOFIANO
+          <span className="inline-block h-1.5 w-3 rounded-full" style={{ background: color }} />
         </span>
         <span className="rounded px-1.5 py-0.5 text-white" style={{ background: color }}>
           Shop

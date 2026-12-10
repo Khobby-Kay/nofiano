@@ -124,9 +124,9 @@ export function ProductDesk({
 
   return (
     <div className="product-desk">
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="text-[28px] font-semibold tracking-tight text-[#2b2f33]">Product</h1>
+      <div className="mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-start sm:justify-between">
+        <div className={cn(mode === "store" && "max-md:hidden")}>
+          <h1 className="text-xl font-semibold tracking-tight text-[#2b2f33] sm:text-[28px]">Product</h1>
           <p className="mt-1 text-xs text-[#9aa0a6]">
             Home <span className="text-brand">{" > "}Product{" > "}{product.name}</span>
           </p>
@@ -156,20 +156,20 @@ export function ProductDesk({
         ) : null}
       </div>
 
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.9fr)]">
-        <section className="rounded-2xl border border-[#eef0f2] bg-white p-5 shadow-sm sm:p-7">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-[#2b2f33]">{product.name}</h2>
+      <div className="grid items-start gap-4 md:gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.9fr)]">
+        <section className="order-1 overflow-hidden rounded-2xl border border-[#eef0f2] bg-white shadow-sm max-md:rounded-none max-md:border-x-0 xl:col-start-1 xl:row-start-1">
+          <div className="hidden flex-wrap items-start justify-between gap-3 p-4 sm:p-7 md:flex">
+            <div className="min-w-0">
+              <h2 className="text-xl font-semibold tracking-tight text-[#2b2f33] sm:text-2xl">{product.name}</h2>
               <p className="mt-2 text-sm text-[#6b7280]">
-                Categories: <span className="text-brand">{product.category.name}</span>
-                <span className="mx-2 text-[#d1d5db]">|</span>
-                SKU: {product.sku || product.slug}
+                <span className="text-brand">{product.category.name}</span>
+                <span className="mx-2 hidden text-[#d1d5db] sm:inline">|</span>
+                <span className="mt-1 block text-xs sm:mt-0 sm:inline">SKU: {product.sku || product.slug}</span>
               </p>
             </div>
-            <div className="text-right">
+            <div className="text-left sm:text-right">
               <span className="inline-flex rounded-md bg-[#dcfce7] px-2.5 py-1 text-xs font-semibold text-[#16a34a]">
-                {qty} Total Avl. Quantity
+                {qty} in stock
               </span>
               <p className="mt-2 text-sm text-[#6b7280]">
                 Price: <span className="font-semibold text-[#2b2f33]">{formatMoney(price)}</span>
@@ -177,41 +177,72 @@ export function ProductDesk({
               <p className="mt-1 text-sm">
                 <span className="tracking-wide text-[#22c55e]">{stars(product.rating || 0)}</span>
                 <span className="ml-2 text-xs text-[#9aa0a6]">
-                  Rating: {(product.rating || 0).toFixed(1)} ({product.reviews.length} reviews)
+                  {(product.rating || 0).toFixed(1)} ({product.reviews.length})
                 </span>
               </p>
             </div>
           </div>
 
-          <div className="relative mt-6 min-h-[280px] overflow-hidden rounded-2xl bg-[#fafbfc] sm:min-h-[420px]">
+          <div className="relative aspect-square overflow-hidden bg-[#fafbfc] sm:aspect-auto sm:min-h-[380px] md:mx-7 md:mb-7 md:rounded-2xl">
             {shown ? (
               <Image
                 src={shown}
                 alt={product.name}
                 fill
-                className="object-contain p-6"
+                className="object-contain p-3 sm:p-6"
                 sizes="(min-width: 1280px) 50vw, 100vw"
                 priority
               />
             ) : null}
           </div>
 
-          <div className="mt-8">
-            <h3 className="text-sm font-bold text-[#2b2f33]">Description:</h3>
-            <p className="mt-2 whitespace-pre-line text-[15px] leading-7 text-[#6b7280]">{product.description}</p>
-            {product.specifications ? (
-              <p className="mt-3 text-sm text-[#6b7280]">
-                <span className="font-semibold text-[#2b2f33]">Specs: </span>
-                {product.specifications}
+          {gallery.length > 1 ? (
+            <div className="flex gap-2 overflow-x-auto px-3 py-3 md:hidden">
+              {gallery.map((url, idx) => (
+                <button
+                  key={url}
+                  type="button"
+                  onClick={() => setActive(idx)}
+                  className={cn(
+                    "relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border bg-[#fafbfc]",
+                    idx === active ? "border-brand ring-2 ring-brand/20" : "border-[#e8eaed]",
+                  )}
+                >
+                  <Image src={url} alt="" fill className="object-contain p-1" sizes="56px" />
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          <div className="flex items-start justify-between gap-3 px-4 pb-4 pt-3 md:hidden">
+            <div className="min-w-0">
+              <h2 className="text-[1.35rem] font-extrabold leading-tight tracking-tight text-[#2b2f33]">{product.name}</h2>
+              <p className="mt-1 text-xs text-[#6b7280]">
+                <span className="text-brand">{product.category.name}</span>
               </p>
-            ) : null}
-            {notes}
+              <p className="mt-2 text-xl font-extrabold">{formatMoney(price)}</p>
+              {product.compareAtPesewas && product.compareAtPesewas > price ? (
+                <p className="text-sm text-muted line-through">{formatMoney(product.compareAtPesewas)}</p>
+              ) : null}
+              <p className="mt-1 text-sm">
+                <span className="tracking-wide text-[#22c55e]">{stars(product.rating || 0)}</span>
+                <span className="ml-2 text-xs text-[#9aa0a6]">
+                  {(product.rating || 0).toFixed(1)} ({product.reviews.length})
+                </span>
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-2">
+              <span className="rounded-md bg-[#dcfce7] px-2 py-1 text-[11px] font-semibold text-[#16a34a]">
+                {qty} in stock
+              </span>
+              {mode === "store" ? <WishlistButton productId={product.id} /> : null}
+            </div>
           </div>
         </section>
 
-        <div className="space-y-5">
+        <div className="order-2 max-md:px-3 xl:col-start-2 xl:row-start-1">
           <section className="overflow-hidden rounded-2xl border border-[#eef0f2] bg-white shadow-sm">
-            <div className="flex items-center justify-between border-b border-[#eef0f2] px-5 py-4">
+            <div className="hidden items-center justify-between border-b border-[#eef0f2] px-5 py-4 md:flex">
               <div>
                 <h3 className="font-semibold text-[#2b2f33]">Express Checkout</h3>
                 <p className="mt-0.5 text-xs text-[#9aa0a6]">Direct order link for this product.</p>
@@ -235,7 +266,7 @@ export function ProductDesk({
                 </button>
               )}
             </div>
-            <div className="overflow-x-auto px-5 py-3">
+            <div className="hidden overflow-x-auto px-5 py-3 md:block">
               <table className="w-full min-w-[520px] text-left text-xs">
                 <thead>
                   <tr className="text-[11px] font-bold uppercase tracking-wide text-[#9aa0a6]">
@@ -300,70 +331,82 @@ export function ProductDesk({
               </table>
             </div>
             {mode === "store" ? (
-              <div className="sticky-buy border-t border-[#eef0f2] px-5 py-4">
+              <div className="border-t border-[#eef0f2] px-4 py-4 sm:px-5 md:border-t-0">
                 <AddToCart
                   product={product}
                   variantId={variantId}
                   onVariantChange={pickVariant}
                   hideVariants
                 />
-                <div className="mt-3">
+                <div className="mt-3 hidden md:block">
                   <WishlistButton productId={product.id} />
                 </div>
               </div>
             ) : null}
           </section>
+        </div>
 
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
-            <section className="rounded-2xl border border-[#eef0f2] bg-white p-5 shadow-sm">
-              <div className="mb-3 flex items-center justify-between">
-                <h3 className="font-semibold text-[#2b2f33]">Ratings</h3>
-                {mode === "admin" ? (
-                  <button type="button" onClick={() => setRateOpen((v) => !v)} className="text-xs font-semibold text-brand">
-                    {rateOpen ? "Close" : "Add"}
-                  </button>
-                ) : null}
-              </div>
-              {mode === "admin" && rateOpen ? <RatingForm productId={product.id} /> : null}
-              {product.reviews.length ? (
-                <ul className="space-y-5">
-                  {product.reviews.slice(0, 4).map((r) => (
-                    <li key={r.id}>
-                      <div className="flex items-start justify-between gap-2">
-                        <h4 className="font-semibold text-[#2b2f33]">{r.title}</h4>
-                        <span className="text-[11px] tracking-wide text-[#22c55e]">{stars(r.rating)}</span>
-                      </div>
-                      <p className="mt-2 text-sm leading-6 text-[#6b7280]">{r.body}</p>
-                      <p className="mt-2 text-[11px] text-[#9aa0a6]">
-                        by {r.userName} · {formatDate(r.createdAt)}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm text-[#9aa0a6]">No ratings yet.</p>
-              )}
-            </section>
+        <section className="order-3 rounded-2xl border border-[#eef0f2] bg-white p-4 shadow-sm max-md:mx-3 sm:p-7 xl:col-start-1 xl:row-start-2">
+          <h3 className="text-sm font-bold text-[#2b2f33]">Description</h3>
+          <p className="mt-2 whitespace-pre-line text-[15px] leading-7 text-[#6b7280]">{product.description}</p>
+          {product.specifications ? (
+            <p className="mt-3 text-sm text-[#6b7280]">
+              <span className="font-semibold text-[#2b2f33]">Specs: </span>
+              {product.specifications}
+            </p>
+          ) : null}
+          {notes}
+        </section>
 
-            <section className="rounded-2xl border border-[#eef0f2] bg-white p-5 shadow-sm">
-              <h3 className="font-semibold text-[#2b2f33]">Gallery</h3>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                {gallery.slice(0, 4).map((url, idx) => (
-                  <button
-                    key={url}
-                    type="button"
-                    onClick={() => setActive(idx)}
-                    className={cn(
-                      "relative aspect-square overflow-hidden rounded-xl border bg-[#fafbfc]",
-                      idx === active ? "border-brand ring-2 ring-brand/20" : "border-[#e8eaed]",
-                    )}
-                  >
-                    <Image src={url} alt="" fill className="object-contain p-2" sizes="160px" />
-                  </button>
+        <div className="order-4 grid gap-4 max-md:mx-3 max-md:mb-20 md:grid-cols-2 xl:col-start-2 xl:row-start-2 xl:grid-cols-1 2xl:grid-cols-2">
+          <section className="rounded-2xl border border-[#eef0f2] bg-white p-5 shadow-sm">
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="font-semibold text-[#2b2f33]">Ratings</h3>
+              {mode === "admin" ? (
+                <button type="button" onClick={() => setRateOpen((v) => !v)} className="text-xs font-semibold text-brand">
+                  {rateOpen ? "Close" : "Add"}
+                </button>
+              ) : null}
+            </div>
+            {mode === "admin" && rateOpen ? <RatingForm productId={product.id} /> : null}
+            {product.reviews.length ? (
+              <ul className="space-y-5">
+                {product.reviews.slice(0, 4).map((r) => (
+                  <li key={r.id}>
+                    <div className="flex items-start justify-between gap-2">
+                      <h4 className="font-semibold text-[#2b2f33]">{r.title}</h4>
+                      <span className="text-[11px] tracking-wide text-[#22c55e]">{stars(r.rating)}</span>
+                    </div>
+                    <p className="mt-2 text-sm leading-6 text-[#6b7280]">{r.body}</p>
+                    <p className="mt-2 text-[11px] text-[#9aa0a6]">
+                      by {r.userName} · {formatDate(r.createdAt)}
+                    </p>
+                  </li>
                 ))}
-              </div>
-            </section>
-          </div>
+              </ul>
+            ) : (
+              <p className="text-sm text-[#9aa0a6]">No ratings yet.</p>
+            )}
+          </section>
+
+          <section className="hidden rounded-2xl border border-[#eef0f2] bg-white p-5 shadow-sm md:block">
+            <h3 className="font-semibold text-[#2b2f33]">Gallery</h3>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              {gallery.slice(0, 4).map((url, idx) => (
+                <button
+                  key={url}
+                  type="button"
+                  onClick={() => setActive(idx)}
+                  className={cn(
+                    "relative aspect-square overflow-hidden rounded-xl border bg-[#fafbfc]",
+                    idx === active ? "border-brand ring-2 ring-brand/20" : "border-[#e8eaed]",
+                  )}
+                >
+                  <Image src={url} alt="" fill className="object-contain p-2" sizes="160px" />
+                </button>
+              ))}
+            </div>
+          </section>
         </div>
       </div>
     </div>

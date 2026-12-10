@@ -29,7 +29,7 @@ function CompleteInner() {
       {state === "loading" && <p>Confirming payment with the provider…</p>}
       {state === "ok" && (
         <>
-          <h1 className="display text-5xl">Payment confirmed</h1>
+          <h1 className="text-2xl font-extrabold md:text-5xl">Payment confirmed</h1>
           <p className="mt-4 text-muted">Your order is in. Track it from your account.</p>
           <Link href="/account/orders" className="btn btn-primary mt-6">
             View orders
@@ -38,7 +38,7 @@ function CompleteInner() {
       )}
       {state === "fail" && (
         <>
-          <h1 className="display text-5xl">We could not confirm payment</h1>
+          <h1 className="text-2xl font-extrabold md:text-5xl">We could not confirm payment</h1>
           <p className="mt-4 text-muted">
             If money left your wallet, wait for the webhook or contact support with the reference.
           </p>

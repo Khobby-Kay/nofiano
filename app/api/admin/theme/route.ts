@@ -9,7 +9,7 @@ export async function GET() {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
   const row = await db.setting.findUnique({ where: { key: "storefront.theme" } });
-  const choice = row ? JSON.parse(row.value) : { id: "marketplace", color: "#f68b1e" };
+  const choice = row ? JSON.parse(row.value) : { id: "marketplace", color: "#ff7d24" };
   return NextResponse.json(resolveTheme(choice));
 }
 

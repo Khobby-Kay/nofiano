@@ -49,27 +49,35 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="mt-6 bg-[#282828] text-white md:mt-8">
-      <div className="bg-[#323232]">
-        <div className="container-page flex flex-col items-center gap-4 py-8 md:flex-row md:justify-center">
-          <p className="text-sm font-semibold uppercase tracking-wide">New to Nofiano?</p>
-          <p className="text-xs text-white/70">Subscribe for deals, flash sales and shipment arrivals.</p>
+    <footer className="site-footer mt-6 bg-[#0f182c] text-white md:mt-8">
+      <div className="bg-[#17233a]">
+        <div className="container-page flex flex-col items-center gap-3 py-8 md:flex-row md:justify-center md:gap-6">
+          <div className="text-center md:text-left">
+            <p className="text-sm font-extrabold uppercase tracking-wide text-brand">Subscribe to Nofiano</p>
+            <p className="text-xs font-bold text-white/80">Global Sourcing</p>
+          </div>
           <NewsletterForm />
         </div>
       </div>
       <div className="container-page py-8 md:hidden">
-        <Logo light />
+        <Logo light withTagline compact />
         <p className="mt-3 max-w-xs text-sm text-white/70">
-          Ghana&apos;s marketplace for everyday shopping, custom branding, farm produce and global sourcing.
+          Ghana&apos;s marketplace for everyday shopping, custom branding, farm produce and Global Sourcing.
         </p>
-        <p className="mt-4 text-xs uppercase tracking-wider text-white/50">We accept</p>
+        <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-white/80">
+          <Link href="/help">Help Center</Link>
+          <Link href="/track-order">Track order</Link>
+          <Link href="/sell">Sell on Nofiano</Link>
+          <Link href="/about">About us</Link>
+        </div>
+        <p className="mt-5 text-xs uppercase tracking-wider text-white/50">We accept</p>
         <p className="mt-1 text-sm text-white/80">MTN MoMo · Telecel Cash · Visa · Mastercard · Paystack</p>
       </div>
       <div className="container-page hidden gap-10 py-12 sm:grid-cols-2 md:grid lg:grid-cols-5">
         <div>
-          <Logo light />
+          <Logo light withTagline />
           <p className="mt-4 max-w-xs text-sm text-white/70">
-            Ghana&apos;s marketplace for everyday shopping, custom branding, farm produce and global sourcing.
+            Ghana&apos;s marketplace for everyday shopping, custom branding, farm produce and Global Sourcing.
           </p>
           <p className="mt-4 text-xs uppercase tracking-wider text-white/50">We accept</p>
           <p className="mt-1 text-sm text-white/80">MTN MoMo · Telecel Cash · Visa · Mastercard · Paystack</p>
@@ -90,7 +98,7 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-3 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-sm text-white/60 md:flex-row md:items-center md:justify-between md:pb-6">
+        <div className="container-page flex flex-col gap-3 py-6 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Nofiano. All rights reserved.</p>
           <KaytechCredit />
         </div>

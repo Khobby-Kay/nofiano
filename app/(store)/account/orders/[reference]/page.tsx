@@ -20,7 +20,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ re
 
   return (
     <div className="container-page py-10">
-      <h1 className="display text-4xl">{order.reference}</h1>
+      <h1 className="text-2xl font-extrabold break-all md:text-4xl">{order.reference}</h1>
       <p className="mt-2 text-muted">
         {order.status} · Paid {formatMoney(order.amountPaidPesewas)} · Due {formatMoney(order.amountDuePesewas)}
       </p>

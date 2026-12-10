@@ -13,7 +13,7 @@ export default async function RequestsPage() {
   });
   return (
     <div className="container-page py-10">
-      <h1 className="display text-4xl">Sourcing requests</h1>
+      <h1 className="text-2xl font-extrabold md:text-4xl">Sourcing requests</h1>
       <div className="mt-6 space-y-4">
         {requests.map((r) => (
           <article key={r.id} className="card p-5">

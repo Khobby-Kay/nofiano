@@ -19,14 +19,14 @@ export default async function PreOrderPage() {
 
   return (
     <div className="container-page py-4 md:py-6">
-      <div className="rounded bg-white p-6">
+      <div className="rounded bg-white p-4 sm:p-6">
         <p className="text-xs font-bold uppercase tracking-widest text-brand">International sourcing</p>
-        <h1 className="mt-1 text-3xl font-extrabold">Pre-order the next shipment</h1>
+        <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">Pre-order the next shipment</h1>
         <p className="mt-3 max-w-2xl text-sm text-muted">
           Products sit on named batches — not vague “arriving someday” labels. Reserve now, track the
           container, pay the balance when it lands.
         </p>
-        <div className="mt-4 flex gap-3">
+        <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/policies/pre-order" className="btn btn-ghost">
             Pre-order terms
           </Link>

@@ -23,6 +23,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { KaytechCredit } from "@/components/kaytech-credit";
+import { Logo } from "@/components/brand";
 import { cn } from "@/lib/utils";
 
 type Notice = { id: string; title: string; href: string; action?: boolean };
@@ -134,12 +135,12 @@ export function AdminShell({
         )}
       >
         <div className="px-5 pb-3 pt-5">
-          <Link href="/admin" className="block">
-            <span className="text-[22px] font-extrabold lowercase leading-none tracking-tight text-brand">nofiano</span>
+          <div>
+            <Logo href="/admin" />
             <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9aa0a6]">
               Powered by Kaytech Africa
             </span>
-          </Link>
+          </div>
           <p className="mt-4 inline-flex items-center gap-1 rounded-full bg-[#fff3e8] px-3 py-1 text-xs font-semibold text-brand">
             Hi, {user.name.split(" ")[0]}!
           </p>
