@@ -56,8 +56,16 @@ export function ProductView({ product, details }: { product: Product; details?: 
   return (
     <>
       <div className="space-y-3">
-        <div className="relative aspect-square overflow-hidden bg-sand">
-          {shown && <Image src={shown} alt={product.name} fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />}
+        <div className="relative aspect-square overflow-hidden bg-white">
+          {shown && (
+            <Image
+              src={shown}
+              alt={product.name}
+              fill
+              className="object-contain p-4"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+            />
+          )}
           {off > 0 && (
             <span className="absolute right-3 top-3 bg-[#feefde] px-2 py-1 text-sm font-bold text-brand">-{off}%</span>
           )}
@@ -69,9 +77,9 @@ export function ProductView({ product, details }: { product: Product; details?: 
                 key={url}
                 type="button"
                 onClick={() => setActive(idx)}
-                className={`relative aspect-square overflow-hidden bg-sand ${idx === active ? "ring-2 ring-brand" : ""}`}
+                className={`relative aspect-square overflow-hidden bg-white ${idx === active ? "ring-2 ring-brand" : ""}`}
               >
-                <Image src={url} alt="" fill className="object-cover" sizes="80px" />
+                <Image src={url} alt="" fill className="object-contain p-1" sizes="80px" />
               </button>
             ))}
           </div>

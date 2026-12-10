@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/components/cart-provider";
+import { Preloader } from "@/components/preloader";
 import { site } from "@/lib/seo";
 import { getStoreThemeChoice } from "@/lib/store-theme";
 import { darkenHex, resolveTheme, softHex } from "@/lib/store-themes";
@@ -65,6 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en-GH" className={nunito.variable} data-scroll-behavior="smooth" style={themeVars}>
       <body className={`${nunito.className} min-h-dvh bg-page antialiased`}>
+        <Preloader />
         <CartProvider>{children}</CartProvider>
       </body>
     </html>

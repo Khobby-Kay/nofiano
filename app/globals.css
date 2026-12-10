@@ -385,3 +385,147 @@ textarea:focus {
 .h-scroll::-webkit-scrollbar {
   display: none;
 }
+
+body.is-preloading {
+  overflow: hidden;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #0f182c;
+  color: white;
+}
+
+.preloader.is-hiding {
+  animation: preloader-out 0.34s ease forwards;
+  pointer-events: none;
+}
+
+.preloader-glow {
+  position: absolute;
+  width: min(22rem, 70vw);
+  height: min(22rem, 70vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 125, 36, 0.28) 0%, rgba(15, 24, 44, 0) 68%);
+  animation: preloader-glow 0.9s ease both;
+}
+
+.preloader-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.preloader-mark {
+  width: 7.25rem;
+  height: auto;
+  overflow: visible;
+}
+
+.preloader-mark .c1,
+.preloader-mark .c2 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.preloader-mark .c1 {
+  animation: preloader-pop 0.42s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
+.preloader-mark .c2 {
+  animation: preloader-pop 0.42s cubic-bezier(0.22, 1.25, 0.36, 1) 0.1s both;
+}
+
+.preloader-mark .loop {
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+  animation: preloader-draw 0.5s ease 0.2s forwards;
+}
+
+.preloader-name {
+  margin-top: 0.85rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  animation: preloader-rise 0.4s ease 0.38s both;
+}
+
+.preloader-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ff7d24;
+  animation: preloader-rise 0.4s ease 0.48s both;
+}
+
+@keyframes preloader-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  72% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes preloader-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes preloader-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes preloader-glow {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes preloader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-mark .c1,
+  .preloader-mark .c2,
+  .preloader-mark .loop,
+  .preloader-name,
+  .preloader-tag,
+  .preloader-glow {
+    animation: none;
+  }
+
+  .preloader-mark .loop {
+    stroke-dashoffset: 0;
+  }
+}

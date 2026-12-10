@@ -16,7 +16,6 @@ type Slide = {
   fine?: string;
   cta: string;
   image: string;
-  badge?: string;
   tone: Tone;
   focus?: string;
 };
@@ -31,7 +30,6 @@ const slides: Slide[] = [
     fine: "Delivered nationwide · T&Cs apply",
     cta: "Shop now",
     image: "/hero/fashion-people.jpg",
-    badge: "GHANA DELIVERY",
     tone: "brand",
     focus: "object-[center_20%]",
   },
@@ -44,7 +42,6 @@ const slides: Slide[] = [
     fine: "Product, fee and shipping on one quote",
     cta: "Request now",
     image: "/hero/sourcing.jpg",
-    badge: "WORLDWIDE",
     tone: "ink",
     focus: "object-center",
   },
@@ -57,7 +54,6 @@ const slides: Slide[] = [
     fine: "While stocks last",
     cta: "Shop deals",
     image: "/hero/flash.jpg",
-    badge: "ENDS TONIGHT",
     tone: "brand",
     focus: "object-center",
   },
@@ -70,7 +66,6 @@ const slides: Slide[] = [
     fine: "Accra, Kumasi and beyond",
     cta: "Shop phones",
     image: "/hero/phones.jpg",
-    badge: "IN STOCK",
     tone: "ink",
     focus: "object-center",
   },
@@ -83,7 +78,6 @@ const slides: Slide[] = [
     fine: "Packed this week",
     cta: "Order produce",
     image: "/hero/produce.jpg",
-    badge: "THIS WEEK",
     tone: "farm",
     focus: "object-center",
   },
@@ -95,6 +89,8 @@ const panel: Record<Tone, string> = {
   farm: "bg-farm",
 };
 
+const INTERVAL = 5500;
+
 export function HeroBanners() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -102,7 +98,7 @@ export function HeroBanners() {
 
   useEffect(() => {
     if (paused) return;
-    const id = setInterval(() => setI((n) => (n + 1) % slides.length), 5500);
+    const id = setInterval(() => setI((n) => (n + 1) % slides.length), INTERVAL);
     return () => clearInterval(id);
   }, [paused]);
 
@@ -130,19 +126,12 @@ export function HeroBanners() {
           )}
         >
           <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] sm:text-xs">{slide.brand}</p>
-          <p className="mt-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] sm:text-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
-            {slide.kicker}
-          </p>
+          <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.22em] text-white/80 sm:text-xs">{slide.kicker}</p>
           <h2 className="mt-1 text-[1.55rem] leading-[0.95] font-extrabold sm:text-4xl md:text-[2.75rem] md:leading-[0.95]">
             {slide.title}
           </h2>
-          {slide.offer ? (
-            <p className="mt-3 w-fit rounded-full bg-white px-3 py-1 text-[11px] font-extrabold text-ink sm:text-xs">
-              {slide.offer}
-            </p>
-          ) : null}
-          {slide.fine ? <p className="mt-2 text-[10px] text-white/80 sm:text-[11px]">{slide.fine}</p> : null}
+          {slide.offer ? <p className="mt-3 text-xs font-semibold text-white/90">{slide.offer}</p> : null}
+          {slide.fine ? <p className="mt-1 text-[10px] text-white/65 sm:text-[11px]">{slide.fine}</p> : null}
           <Link
             href={slide.href}
             className="mt-3 inline-flex w-fit items-center gap-1 text-sm font-bold underline decoration-white/70 underline-offset-4 sm:mt-4"
@@ -166,25 +155,13 @@ export function HeroBanners() {
             priority
             sizes="(max-width: 768px) 50vw, 50vw"
           />
-          {slide.badge ? (
-            <div className="absolute right-2 top-2 max-w-[6.5rem] rounded-sm bg-brand px-2 py-1.5 text-center text-[10px] font-extrabold leading-tight tracking-wide text-white shadow sm:right-4 sm:top-4 sm:max-w-[7.5rem] sm:px-3 sm:py-2 sm:text-xs">
-              {slide.badge}
-            </div>
-          ) : null}
         </div>
       </div>
-      <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-full bg-ink/70 px-2 py-1">
-        {slides.map((_, idx) => (
-          <button
-            key={idx}
-            aria-label={`Slide ${idx + 1}`}
-            onClick={() => setI(idx)}
-            className="grid h-5 w-5 place-items-center"
-          >
-            <span className={`h-1.5 w-1.5 rounded-full ${idx === i ? "bg-white" : "bg-white/40"}`} />
-          </button>
-        ))}
-      </div>
+      <p className="pointer-events-none absolute bottom-3 left-4 z-10 text-[10px] font-semibold tracking-[0.18em] text-white/55 sm:left-6">
+        {String(i + 1).padStart(2, "0")}
+        <span className="mx-1 text-white/30">/</span>
+        {String(slides.length).padStart(2, "0")}
+      </p>
     </div>
   );
 }

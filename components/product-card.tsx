@@ -25,13 +25,13 @@ export function ProductCard({ product }: { product: ProductCardData }) {
 
   return (
     <Link href={`/product/${product.slug}`} className="card group block h-full hover:shadow-md">
-      <div className="relative aspect-square overflow-hidden bg-sand">
+      <div className={`relative aspect-square overflow-hidden ${farm ? "bg-sand" : "bg-white"}`}>
         {image && (
           <Image
             src={image.url}
             alt={image.alt}
             fill
-            className="object-cover transition duration-300 group-hover:scale-105"
+            className={`${farm ? "object-cover" : "object-contain p-3"} transition duration-300 group-hover:scale-105`}
             sizes="(min-width: 1280px) 16vw, (min-width: 768px) 30vw, 45vw"
           />
         )}
