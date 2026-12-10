@@ -38,11 +38,7 @@ export default async function HomePage() {
   const end = new Date();
   end.setHours(23, 59, 59, 0);
 
-  const [categories, flash, featured, farm, preorders, branding] = await Promise.all([
-    db.category.findMany({
-      where: { parentId: null, channel: "MARKETPLACE" },
-      orderBy: { sortOrder: "asc" },
-    }),
+  const [flash, featured, farm, preorders, branding] = await Promise.all([
     db.product.findMany({
       where: { compareAtPesewas: { not: null } },
       include: {
@@ -93,60 +89,10 @@ export default async function HomePage() {
 
   return (
     <div className="container-page py-3 md:py-4">
-      <div className="grid gap-3 lg:grid-cols-[220px_1fr_200px]">
-        <aside className="hidden rounded bg-white p-3 shadow-sm lg:block">
-          <p className="px-2 pb-2 text-[11px] font-bold uppercase tracking-wide text-muted">Categories</p>
-          <nav className="grid text-[13px]">
-            {categories.map((c) => (
-              <Link key={c.id} href={`/shop?category=${c.slug}`} className="rounded px-2 py-1.5 hover:bg-sand hover:text-brand">
-                {c.name}
-              </Link>
-            ))}
-            <Link href="/farm-fresh" className="rounded px-2 py-1.5 hover:bg-sand hover:text-brand">
-              Farm Fresh
-            </Link>
-            <Link href="/pre-order" className="rounded px-2 py-1.5 hover:bg-sand hover:text-brand">
-              Pre-order shipments
-            </Link>
-            <Link href="/request" className="rounded px-2 py-1.5 hover:bg-sand hover:text-brand">
-              Request Anything
-            </Link>
-          </nav>
-        </aside>
-        <HeroBanners />
-        <div className="hidden flex-col gap-3 lg:flex">
-          <Link href="/help" className="flex flex-1 flex-col justify-between rounded bg-white p-4 shadow-sm">
-            <p className="text-xs font-bold uppercase text-brand">Help Center</p>
-            <p className="text-sm font-semibold">How to shop, pay and track</p>
-          </Link>
-          <Link href="/sell" className="flex flex-1 flex-col justify-between rounded bg-white p-4 shadow-sm">
-            <p className="text-xs font-bold uppercase text-brand">Sell on Nofiano</p>
-            <p className="text-sm font-semibold">Open your shop today</p>
-          </Link>
-          <Link href="/request" className="flex flex-1 flex-col justify-between rounded bg-brand p-4 text-white shadow-sm">
-            <p className="text-xs font-bold uppercase">Global Sourcing</p>
-            <p className="text-sm font-semibold">If it exists, we can get it</p>
-          </Link>
-        </div>
-      </div>
+      <HeroBanners />
 
-      <section className="mt-3 overflow-hidden rounded bg-white">
-        <div className="flex items-center gap-2 bg-brand px-3 py-2 text-white sm:gap-3 sm:px-4 sm:py-3">
-          <h2 className="shrink-0 text-sm font-bold uppercase sm:text-lg">Flash Sales</h2>
-          <FlashCountdown endIso={end.toISOString()} />
-          <Link href="/flash-sales" className="ml-auto shrink-0 text-xs font-semibold underline sm:text-sm">
-            See all
-          </Link>
-        </div>
-        <div className="product-grid p-1.5 sm:p-2">
-          {flash.map((p) => (
-            <ProductCard key={p.id} product={withRating(p)} />
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-3 rounded bg-white px-3 py-3 sm:p-4">
-        <h2 className="text-sm font-bold sm:text-lg">Shop from our collections</h2>
+      <section className="mt-3 rounded bg-farm-light px-3 py-3 sm:p-4">
+        <h2 className="text-sm font-bold text-farm sm:text-lg">Your essentials all in one place</h2>
         <div className="mt-3 flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-8 md:gap-3 md:overflow-visible">
           {categoryIcons.map((c) => {
             const Icon = c.icon;
@@ -164,6 +110,21 @@ export default async function HomePage() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      <section className="mt-3 overflow-hidden rounded bg-white">
+        <div className="flex items-center gap-2 bg-brand px-3 py-2 text-white sm:gap-3 sm:px-4 sm:py-3">
+          <h2 className="shrink-0 text-sm font-bold uppercase sm:text-lg">Flash Sales</h2>
+          <FlashCountdown endIso={end.toISOString()} />
+          <Link href="/flash-sales" className="ml-auto shrink-0 text-xs font-semibold underline sm:text-sm">
+            See all
+          </Link>
+        </div>
+        <div className="product-grid p-1.5 sm:p-2">
+          {flash.map((p) => (
+            <ProductCard key={p.id} product={withRating(p)} />
+          ))}
         </div>
       </section>
 
