@@ -2,12 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, Plus, Search, ShoppingBag, User } from "lucide-react";
+import { House, Plus, Search, ShoppingBag, User, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useCart } from "./cart-provider";
 import { cn } from "@/lib/utils";
 
-const tabs = [
+type Tab = {
+  href: string;
+  label: string;
+  match: (p: string) => boolean;
+  Icon: LucideIcon;
+  featured: boolean;
+};
+
+const tabs: Tab[] = [
   { href: "/", label: "Home", match: (p: string) => p === "/", Icon: House, featured: false },
   {
     href: "/shop",
@@ -35,7 +43,7 @@ const tabs = [
     Icon: User,
     featured: false,
   },
-] as const;
+];
 
 export function TabBar() {
   const pathname = usePathname();

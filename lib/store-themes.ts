@@ -140,7 +140,8 @@ export const DEFAULT_THEME: ThemeChoice = { id: "marketplace", color: "#ff7d24" 
 
 export function resolveTheme(choice?: Partial<ThemeChoice> | null) {
   const theme = STORE_THEMES.find((t) => t.id === choice?.id) ?? STORE_THEMES[0];
-  const color = theme.colors.includes(choice?.color || "") ? choice!.color : theme.colors[0];
+  const selected = choice?.color;
+  const color = selected && theme.colors.includes(selected) ? selected : theme.colors[0];
   return { theme, color };
 }
 
