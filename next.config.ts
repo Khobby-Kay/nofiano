@@ -7,9 +7,6 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "plus.unsplash.com" },
     ],
   },
-  outputFileTracingIncludes: {
-    "/*": ["./prisma/data.db"],
-  },
 };
 
 export default nextConfig;

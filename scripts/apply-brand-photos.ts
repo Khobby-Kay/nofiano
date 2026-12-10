@@ -1,5 +1,4 @@
 import { PrismaClient } from "@prisma/client";
-import path from "node:path";
 
 const updates: { slug: string; url: string; alt: string }[] = [
   { slug: "samsung-galaxy-a35", url: "/products/phone.jpg", alt: "Samsung Galaxy smartphone" },
@@ -56,11 +55,11 @@ async function apply(url: string) {
 }
 
 async function main() {
-  const prismaDir = path.join(process.cwd(), "prisma");
-  const dbs = [path.join(prismaDir, "dev.db"), path.join(prismaDir, "data.db")];
-  for (const file of dbs) {
-    await apply(`file:${file.replaceAll("\\", "/")}`);
+  const url = process.env.DATABASE_URL;
+  if (!url) {
+    throw new Error("DATABASE_URL is required");
   }
+  await apply(url);
 }
 
 main();
