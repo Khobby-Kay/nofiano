@@ -1,12 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
-import { AddToCart } from "@/components/add-to-cart";
 import { ProductCard } from "@/components/product-card";
-import { WishlistButton } from "@/components/wishlist-button";
+import { ProductDesk } from "@/components/product-desk";
 import { RecentlyViewedTracker } from "@/components/recently-viewed";
-import { availabilityLabel, avgRating, discountPercent, formatDate, formatMoney, shipmentStatusLabel } from "@/lib/utils";
+import { avgRating, formatDate, shipmentStatusLabel } from "@/lib/utils";
 import { site } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -30,7 +28,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       variants: true,
       shipment: true,
       category: true,
-      reviews: { include: { user: true } },
+      reviews: { include: { user: true }, orderBy: { createdAt: "desc" } },
       inventory: true,
     },
   });
@@ -46,9 +44,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     take: 6,
   });
 
-  const off = discountPercent(product.pricePesewas, product.compareAtPesewas);
-  const rating = avgRating(product.reviews);
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -61,133 +56,81 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       priceCurrency: "GHS",
       price: (product.pricePesewas / 100).toFixed(2),
       availability:
-        product.availability === "AVAILABLE"
-          ? "https://schema.org/InStock"
-          : "https://schema.org/PreOrder",
+        product.availability === "AVAILABLE" ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
       url: `${site.url}/product/${product.slug}`,
     },
   };
 
+  const notes = (
+    <>
+      {product.channel === "PRE_ORDER" && product.shipment ? (
+        <div className="mt-4 space-y-1 rounded-xl bg-[#f7f8f9] p-4 text-sm text-[#6b7280]">
+          <p>Estimated arrival: {product.estimatedArrival}</p>
+          <p>Pre-order closes: {product.preOrderClosesAt ? formatDate(product.preOrderClosesAt) : "Open"}</p>
+          <p>Shipment status: {shipmentStatusLabel(product.shipment.status)}</p>
+          {product.paymentModel !== "FULL" ? <p>Pay {product.depositPercent}% now, balance when the shipment arrives.</p> : null}
+        </div>
+      ) : null}
+      {product.channel === "FARM_FRESH" ? (
+        <p className="mt-4 rounded-xl bg-farm-light p-3 text-sm text-[#166534]">
+          Farm Fresh stock is independent of import shipments. Choose delivery or collection at checkout.
+        </p>
+      ) : null}
+      {product.category.slug === "branding" ? (
+        <p className="mt-4 rounded-xl bg-[#fff3e8] p-3 text-sm text-[#6b7280]">
+          Custom print available.{" "}
+          <Link href="/branding" className="font-semibold text-brand">
+            Open the branding builder
+          </Link>
+          .
+        </p>
+      ) : null}
+    </>
+  );
+
   return (
-    <div className="container-page py-3 md:py-6">
+    <div className="container-page py-4 md:py-8">
       <RecentlyViewedTracker slug={product.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <p className="text-xs text-muted">
-        <Link href="/shop">Home</Link> / <Link href={`/shop?category=${product.category.slug}`}>{product.category.name}</Link>
-      </p>
-      <div className="mt-3 grid gap-6 rounded bg-white p-3 sm:p-4 lg:grid-cols-[1.1fr_1fr_260px] md:mt-4">
-        <div className="space-y-3">
-          <div className="relative aspect-square overflow-hidden bg-sand">
-            {product.images[0] && (
-              <Image src={product.images[0].url} alt={product.images[0].alt} fill className="object-contain" />
-            )}
-            {off > 0 && (
-              <span className="absolute right-3 top-3 bg-[#feefde] px-2 py-1 text-sm font-bold text-brand">-{off}%</span>
-            )}
-          </div>
-          <div className="grid grid-cols-5 gap-2">
-            {product.images.slice(1).map((img) => (
-              <div key={img.id} className="relative aspect-square overflow-hidden bg-sand">
-                <Image src={img.url} alt={img.alt} fill className="object-cover" />
-              </div>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h1 className="text-xl font-semibold leading-snug md:text-2xl">{product.name}</h1>
-          <p className="mt-1 text-sm text-muted">
-            Brand: <span className="text-brand">{product.brand || "Nofiano"}</span>
-            {rating ? ` · ★ ${rating.toFixed(1)} (${product.reviews.length} ratings)` : ""}
-          </p>
-          <div className="mt-4 border-y border-line py-4">
-            <p className="text-2xl font-bold">{formatMoney(product.pricePesewas)}</p>
-            {product.compareAtPesewas && product.compareAtPesewas > product.pricePesewas && (
-              <p className="text-sm text-muted">
-                <span className="line-through">{formatMoney(product.compareAtPesewas)}</span>{" "}
-                <span className="text-brand">-{off}%</span>
-              </p>
-            )}
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <span className="badge bg-sand">{availabilityLabel(product.availability)}</span>
-            {product.shipment && <span className="badge bg-[#feefde] text-brand">Shipment {product.shipment.reference}</span>}
-          </div>
-          <p className="mt-4 text-sm text-muted">{product.description}</p>
-          {product.specifications && (
-            <p className="mt-3 text-sm">
-              <strong>Specs:</strong> {product.specifications}
-            </p>
-          )}
-          {product.channel === "PRE_ORDER" && product.shipment && (
-            <div className="mt-4 space-y-1 rounded bg-sand p-4 text-sm">
-              <p>Estimated arrival: {product.estimatedArrival}</p>
-              <p>Pre-order closes: {product.preOrderClosesAt ? formatDate(product.preOrderClosesAt) : "Open"}</p>
-              <p>Shipment status: {shipmentStatusLabel(product.shipment.status)}</p>
-              {product.paymentModel !== "FULL" && (
-                <p>Pay {product.depositPercent}% now, balance when the shipment arrives.</p>
-              )}
-            </div>
-          )}
-          {product.channel === "FARM_FRESH" && (
-            <p className="mt-4 rounded bg-farm-light p-3 text-sm">
-              Farm Fresh stock is independent of import shipments. Choose delivery or collection at checkout.
-            </p>
-          )}
-          {product.category.slug === "branding" && (
-            <p className="mt-4 rounded bg-[#feefde] p-3 text-sm">
-              Custom print available.{" "}
-              <Link href="/branding" className="font-semibold text-brand">
-                Open the branding builder
-              </Link>{" "}
-              to pick screen, DTG, vinyl, embroidery, sublimation or UV.
-            </p>
-          )}
-          <div className="mt-6">
-            <div className="sticky-buy">
-              <AddToCart product={product} />
-            </div>
-            <div className="mt-3">
-              <WishlistButton productId={product.id} />
-            </div>
-          </div>
-        </div>
-        <aside className="space-y-3">
-          <div className="rounded border border-line p-4 text-sm">
-            <p className="font-semibold">Delivery & returns</p>
-            <p className="mt-2 text-muted">Accra 1–3 days · Other regions 3–7 days for ready stock.</p>
-            <p className="mt-2 text-muted">7-day returns on eligible marketplace items.</p>
-            <Link href="/policies/shipping" className="mt-2 inline-block text-brand">
-              Shipping details
-            </Link>
-          </div>
-          <div className="rounded border border-line p-4 text-sm">
-            <p className="font-semibold">Sold by</p>
-            <p className="mt-1">Nofiano Official</p>
-            <p className="text-muted">100% authentic · Paystack checkout</p>
-          </div>
-        </aside>
-      </div>
-      {product.reviews.length > 0 && (
-        <section className="mt-6 rounded bg-white p-5">
-          <h2 className="text-lg font-bold">Verified customer feedback</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {product.reviews.map((r) => (
-              <article key={r.id} className="border border-line p-4">
-                <p className="text-sm text-brand">{"★".repeat(r.rating)}</p>
-                <h3 className="mt-1 font-medium">{r.title}</h3>
-                <p className="mt-2 text-sm text-muted">{r.body}</p>
-                <p className="mt-2 text-xs text-muted">
-                  {r.user.name}
-                  {r.verified ? " · Verified purchase" : ""}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-      {related.length > 0 && (
-        <section className="mt-6 rounded bg-white p-4">
-          <h2 className="text-lg font-bold">Customers also viewed</h2>
+      <ProductDesk
+        mode="store"
+        notes={notes}
+        product={{
+          id: product.id,
+          slug: product.slug,
+          name: product.name,
+          sku: product.sku,
+          description: product.description,
+          specifications: product.specifications,
+          brand: product.brand,
+          pricePesewas: product.pricePesewas,
+          compareAtPesewas: product.compareAtPesewas,
+          unit: product.unit,
+          availability: product.availability,
+          channel: product.channel,
+          minOrderQty: product.minOrderQty,
+          paymentModel: product.paymentModel,
+          depositPercent: product.depositPercent,
+          estimatedArrival: product.estimatedArrival,
+          category: { name: product.category.name, slug: product.category.slug },
+          inventoryQty: product.inventory?.quantity ?? 0,
+          images: product.images,
+          variants: product.variants,
+          reviews: product.reviews.map((r) => ({
+            id: r.id,
+            rating: r.rating,
+            title: r.title,
+            body: r.body,
+            createdAt: r.createdAt.toISOString(),
+            userName: r.user.name,
+          })),
+          shipment: product.shipment,
+          rating: avgRating(product.reviews),
+        }}
+      />
+      {related.length > 0 ? (
+        <section className="mt-8 rounded-2xl border border-[#eef0f2] bg-white p-4 shadow-sm sm:p-6">
+          <h2 className="text-lg font-semibold text-[#2b2f33]">Customers also viewed</h2>
           <div className="product-grid mt-3">
             {related.map((p) => (
               <ProductCard
@@ -197,7 +140,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             ))}
           </div>
         </section>
-      )}
+      ) : null}
     </div>
   );
 }

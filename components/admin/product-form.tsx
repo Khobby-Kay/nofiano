@@ -55,7 +55,7 @@ export function ProductForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-6 grid max-w-2xl gap-4">
+    <form onSubmit={onSubmit} className="grid max-w-2xl gap-4">
       <input name="name" required defaultValue={product?.name} placeholder="Name" />
       <input name="slug" defaultValue={product?.slug} placeholder="Slug (optional)" />
       <textarea name="description" required rows={5} defaultValue={product?.description} placeholder="Description" />

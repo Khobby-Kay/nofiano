@@ -8,7 +8,7 @@ export default async function AdminRequests() {
   });
   return (
     <div>
-      <h1 className="display text-4xl">Sourcing requests</h1>
+      <h1 className="text-2xl font-bold">Sourcing requests</h1>
       <div className="mt-6 space-y-4">
         {requests.map((r) => (
           <article key={r.id} className="card p-5">

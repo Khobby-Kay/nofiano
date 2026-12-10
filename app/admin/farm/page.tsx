@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/utils";
+import { PageHead } from "@/components/admin/ui";
 
 export default async function AdminFarm() {
   const [products, slots] = await Promise.all([
@@ -11,18 +13,26 @@ export default async function AdminFarm() {
   ]);
   return (
     <div>
-      <h1 className="display text-4xl">Farm Fresh</h1>
-      <p className="mt-2 text-muted">Independent inventory from the import catalogue. Live and dressed chicken are separate.</p>
+      <PageHead title="Farm Fresh" lede="Independent inventory from the import catalogue. Live and dressed chicken are separate." />
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {products.map((p) => (
           <article key={p.id} className="card p-5">
             <h2 className="font-medium">{p.name}</h2>
             <p className="text-sm text-muted">Head stock {p.inventory?.quantity ?? 0}</p>
-            <ul className="mt-3 space-y-1 text-sm">
+            <ul className="mt-3 space-y-2 text-sm">
               {p.variants.map((v) => (
-                <li key={v.id} className="flex justify-between">
-                  <span>{v.name}</span>
-                  <span>{v.stock} {v.unit}</span>
+                <li key={v.id} className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-2">
+                    {v.imageUrl ? (
+                      <span className="relative h-10 w-10 overflow-hidden rounded bg-sand">
+                        <Image src={v.imageUrl} alt={v.name} fill className="object-cover" sizes="40px" />
+                      </span>
+                    ) : null}
+                    {v.name}
+                  </span>
+                  <span>
+                    {v.stock} {v.unit}
+                  </span>
                 </li>
               ))}
             </ul>

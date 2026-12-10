@@ -39,3 +39,24 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
   }
   return NextResponse.json({ id: product.id });
 }
+
+export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const session = await getSession();
+  if (!session || !hasPermission(session.role, "products")) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+  const { id } = await params;
+  try {
+    await db.productImage.deleteMany({ where: { productId: id } });
+    await db.productVariant.deleteMany({ where: { productId: id } });
+    await db.inventory.deleteMany({ where: { productId: id } });
+    await db.wishlistItem.deleteMany({ where: { productId: id } });
+    await db.review.deleteMany({ where: { productId: id } });
+    await db.farmBatch.deleteMany({ where: { productId: id } });
+    await db.shipmentProduct.deleteMany({ where: { productId: id } });
+    await db.product.delete({ where: { id } });
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: "Product is linked to an order and cannot be deleted." }, { status: 409 });
+  }
+}

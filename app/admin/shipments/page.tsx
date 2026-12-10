@@ -17,7 +17,7 @@ export default async function AdminShipments() {
   const shipments = await db.shipment.findMany({ include: { products: true, fulfilmentGroups: true } });
   return (
     <div>
-      <h1 className="display text-4xl">Shipments</h1>
+      <h1 className="text-2xl font-bold">Shipments</h1>
       <div className="mt-6 grid gap-4">
         {shipments.map((s) => (
           <article key={s.id} className="card p-5">

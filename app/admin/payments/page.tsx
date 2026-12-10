@@ -8,7 +8,7 @@ export default async function AdminPayments() {
   });
   return (
     <div>
-      <h1 className="display text-4xl">Payments</h1>
+      <h1 className="text-2xl font-bold">Payments</h1>
       <div className="mt-6 overflow-auto rounded-2xl border border-line bg-white">
         <table className="w-full text-sm">
           <thead className="bg-sand text-left">

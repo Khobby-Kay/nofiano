@@ -254,19 +254,27 @@ async function main() {
     {
       name: "Live chicken",
       slug: "live-chicken",
-      description: "Healthy live birds from Nofiano farm operations. Choose weight range. Separate stock from dressed chicken.",
+      description:
+        "Healthy live birds from Nofiano farm operations. Pick rooster, broiler, layer hen or free-range. Separate stock from dressed chicken.",
       categoryId: cats.poultry,
       channel: "FARM_FRESH" as const,
       availability: "AVAILABLE" as const,
       pricePesewas: 8500,
       unit: "bird",
       farmNotes: "Available for Saturday collection and Wednesday delivery.",
-      images: [img("https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=1200&q=80", "Live chicken")],
-      variants: [
-        { name: "1.2–1.4kg", pricePesewas: 8500, unit: "bird", stock: 40, attributes: "weight:1.3" },
-        { name: "1.5–1.8kg", pricePesewas: 10500, unit: "bird", stock: 25, attributes: "weight:1.6" },
+      images: [
+        img("/farm/chicken/rooster.jpg", "Nofiano rooster"),
+        img("/farm/chicken/broilers.jpg", "Farm broilers"),
+        img("/farm/chicken/layers.jpg", "Layer hens"),
+        img("/farm/chicken/free-range.jpg", "Free-range chickens"),
       ],
-      inventory: 65,
+      variants: [
+        { name: "Rooster", pricePesewas: 12000, unit: "bird", stock: 18, attributes: "type:rooster", imageUrl: "/farm/chicken/rooster.jpg" },
+        { name: "Broiler", pricePesewas: 8500, unit: "bird", stock: 40, attributes: "type:broiler", imageUrl: "/farm/chicken/broilers.jpg" },
+        { name: "Layer hen", pricePesewas: 9500, unit: "bird", stock: 28, attributes: "type:layer", imageUrl: "/farm/chicken/layers.jpg" },
+        { name: "Free-range", pricePesewas: 11000, unit: "bird", stock: 22, attributes: "type:free-range", imageUrl: "/farm/chicken/free-range.jpg" },
+      ],
+      inventory: 108,
     },
     {
       name: "Dressed chicken",

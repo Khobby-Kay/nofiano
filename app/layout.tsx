@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import { Nunito } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/components/cart-provider";
 import { site } from "@/lib/seo";
+import { getStoreThemeChoice } from "@/lib/store-theme";
+import { darkenHex, resolveTheme, softHex } from "@/lib/store-themes";
 
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+const nunito = Nunito({
+  subsets: ["latin"],
+  variable: "--font-nunito",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -48,10 +53,18 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { color } = resolveTheme(await getStoreThemeChoice());
+  const themeVars = {
+    "--color-brand": color,
+    "--color-brand-dark": darkenHex(color),
+    "--color-gold": color,
+    "--color-gold-soft": softHex(color),
+  } as React.CSSProperties;
+
   return (
-    <html lang="en-GH">
-      <body className={`${outfit.variable} min-h-dvh bg-page antialiased`}>
+    <html lang="en-GH" className={nunito.variable} data-scroll-behavior="smooth" style={themeVars}>
+      <body className={`${nunito.className} min-h-dvh bg-page antialiased`}>
         <CartProvider>{children}</CartProvider>
       </body>
     </html>

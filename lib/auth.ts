@@ -78,6 +78,10 @@ export function canAccessAdmin(role: Role) {
   return isStaff(role);
 }
 
+export function canManageStaff(role: Role) {
+  return role === "SUPER_ADMIN";
+}
+
 export const ROLE_PERMISSIONS: Record<Role, string[]> = {
   CUSTOMER: [],
   SUPER_ADMIN: ["*"],

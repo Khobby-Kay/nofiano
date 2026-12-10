@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useCart } from "./cart-provider";
 import { formatMoney } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 type Variant = {
   id: string;
@@ -11,6 +13,7 @@ type Variant = {
   unit: string;
   stock: number;
   available: boolean;
+  imageUrl?: string | null;
 };
 
 type Product = {
@@ -30,11 +33,27 @@ type Product = {
   variants: Variant[];
 };
 
-export function AddToCart({ product }: { product: Product }) {
+export function AddToCart({
+  product,
+  variantId: controlledId,
+  onVariantChange,
+  hideVariants,
+}: {
+  product: Product;
+  variantId?: string;
+  onVariantChange?: (id: string) => void;
+  hideVariants?: boolean;
+}) {
   const { add } = useCart();
-  const [variantId, setVariantId] = useState(product.variants[0]?.id ?? "");
+  const [internalId, setInternalId] = useState(product.variants[0]?.id ?? "");
   const [qty, setQty] = useState(product.minOrderQty || 1);
   const [added, setAdded] = useState(false);
+  const variantId = controlledId ?? internalId;
+
+  function setVariantId(id: string) {
+    setInternalId(id);
+    onVariantChange?.(id);
+  }
 
   const variant = useMemo(
     () => product.variants.find((v) => v.id === variantId),
@@ -46,6 +65,7 @@ export function AddToCart({ product }: { product: Product }) {
     product.paymentModel === "FULL"
       ? price * qty
       : Math.round((price * qty * product.depositPercent) / 100);
+  const pictured = product.variants.some((v) => v.imageUrl);
 
   const canBuy = ["AVAILABLE", "PRE_ORDER"].includes(product.availability);
 
@@ -54,7 +74,7 @@ export function AddToCart({ product }: { product: Product }) {
       productId: product.id,
       slug: product.slug,
       name: product.name,
-      image: product.images[0]?.url ?? "",
+      image: variant?.imageUrl || product.images[0]?.url || "",
       variantId: variant?.id,
       variantName: variant?.name,
       quantity: qty,
@@ -93,7 +113,36 @@ export function AddToCart({ product }: { product: Product }) {
 
   return (
     <div className="space-y-4">
-      {product.variants.length > 0 && (
+      {product.variants.length > 0 && pictured && !hideVariants && (
+        <div>
+          <p className="text-sm font-medium">Variation · {variant?.name}</p>
+          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {product.variants.map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                disabled={!v.available}
+                onClick={() => setVariantId(v.id)}
+                className={cn(
+                  "overflow-hidden rounded border text-left",
+                  variantId === v.id ? "border-brand ring-2 ring-brand/30" : "border-line",
+                )}
+              >
+                {v.imageUrl ? (
+                  <span className="relative block aspect-square bg-sand">
+                    <Image src={v.imageUrl} alt={v.name} fill className="object-cover" sizes="160px" />
+                  </span>
+                ) : null}
+                <span className="block px-2 py-1.5">
+                  <span className="block text-xs font-semibold">{v.name}</span>
+                  <span className="block text-[11px] text-muted">{formatMoney(v.pricePesewas)}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {product.variants.length > 0 && !pictured && !hideVariants && (
         <label className="block text-sm">
           Variation
           <select className="mt-1" value={variantId} onChange={(e) => setVariantId(e.target.value)}>

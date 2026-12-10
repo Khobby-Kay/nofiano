@@ -12,7 +12,7 @@ export default async function AdminOrderDetail({ params }: { params: Promise<{ i
   if (!order) notFound();
   return (
     <div className="max-w-3xl">
-      <h1 className="display text-4xl">{order.reference}</h1>
+      <h1 className="text-2xl font-bold">{order.reference}</h1>
       <p className="mt-2 text-muted">
         {order.user?.name || order.guestName} · {order.user?.email || order.guestEmail}
       </p>
