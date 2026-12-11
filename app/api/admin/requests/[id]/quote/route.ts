@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getSession, hasPermission } from "@/lib/auth";
 import { pesewas } from "@/lib/utils";
+import { queueMail, sendMail } from "@/lib/email";
+import { quotationEmail } from "@/lib/email-templates";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
@@ -38,5 +40,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       type: "quotation",
     },
   });
+  queueMail(() =>
+    sendMail({
+      to: request.email,
+      ...quotationEmail({ name: request.customerName, reference: request.reference, totalPesewas: total }),
+    }),
+  );
   return NextResponse.json({ ok: true });
 }

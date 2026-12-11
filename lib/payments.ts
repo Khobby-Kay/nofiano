@@ -1,4 +1,6 @@
 import { db } from "./db";
+import { adminInbox, orderCustomer, queueMail, sendMail } from "./email";
+import { paymentAdminEmail, paymentReceiptEmail } from "./email-templates";
 
 const PAYSTACK_INIT = "https://api.paystack.co/transaction/initialize";
 const PAYSTACK_VERIFY = "https://api.paystack.co/transaction/verify/";
@@ -132,5 +134,41 @@ export async function markPaymentSuccess(reference: string, amountPesewas?: numb
     });
   }
 
-  return db.payment.findUnique({ where: { id: payment.id } });
+  const detailed = await db.payment.findUnique({
+    where: { id: payment.id },
+    include: {
+      order: { include: { items: true, user: true } },
+    },
+  });
+  if (detailed?.order) {
+    const customer = orderCustomer(detailed.order);
+    const remaining = detailed.order.amountDuePesewas;
+    queueMail(async () => {
+      await sendMail({
+        to: customer.email,
+        ...paymentReceiptEmail({
+          name: customer.name,
+          reference: detailed.order.reference,
+          paymentReference: detailed.reference,
+          items: detailed.order.items,
+          paidPesewas: paid,
+          remainingPesewas: remaining,
+          channel: detailed.channel,
+        }),
+      });
+      await sendMail({
+        to: adminInbox(),
+        ...paymentAdminEmail({
+          name: customer.name,
+          email: customer.email,
+          reference: detailed.order.reference,
+          orderId: detailed.order.id,
+          paidPesewas: paid,
+          remainingPesewas: remaining,
+        }),
+      });
+    });
+  }
+
+  return detailed;
 }

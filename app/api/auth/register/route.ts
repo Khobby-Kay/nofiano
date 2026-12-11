@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { createSession, hashPassword } from "@/lib/auth";
+import { queueMail, sendMail } from "@/lib/email";
+import { welcomeEmail } from "@/lib/email-templates";
 
 export async function POST(req: Request) {
   const { name, email, password, phone } = await req.json();
@@ -23,5 +25,6 @@ export async function POST(req: Request) {
     },
   });
   await createSession({ id: user.id, email: user.email, name: user.name, role: user.role });
+  queueMail(() => sendMail({ to: user.email, ...welcomeEmail({ name: user.name }) }));
   return NextResponse.json({ ok: true });
 }

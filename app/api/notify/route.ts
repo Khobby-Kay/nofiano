@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { queueMail, sendMail } from "@/lib/email";
+import { newsletterEmail } from "@/lib/email-templates";
 
 export async function POST(req: Request) {
   const contentType = req.headers.get("content-type") || "";
@@ -25,6 +27,9 @@ export async function POST(req: Request) {
       type,
     },
   });
+  if (type === "newsletter") {
+    queueMail(() => sendMail({ to: email, ...newsletterEmail() }));
+  }
   if (contentType.includes("application/json")) return NextResponse.json({ ok: true });
   return NextResponse.redirect(new URL("/shop", req.url));
 }

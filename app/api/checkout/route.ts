@@ -5,6 +5,8 @@ import { getSession } from "@/lib/auth";
 import { appUrl } from "@/lib/app-url";
 import { lineDue, type CartItem } from "@/lib/cart";
 import { initializePaystack } from "@/lib/payments";
+import { adminInbox, orderCustomer, queueMail, sendMail } from "@/lib/email";
+import { newOrderAdminEmail, orderPlacedCustomerEmail } from "@/lib/email-templates";
 import { orderReference, paymentReference } from "@/lib/utils";
 import type { Channel, DeliveryMethod, FulfilmentType } from "@prisma/client";
 
@@ -194,6 +196,28 @@ export async function POST(req: Request) {
     callbackUrl: `${origin}/checkout/complete`,
     metadata: { orderId: order.id, orderReference: order.reference },
   });
+
+  const full = await db.order.findUnique({
+    where: { id: order.id },
+    include: { items: true, user: true },
+  });
+  if (full) {
+    const customer = orderCustomer(full);
+    const payload = {
+      name: customer.name,
+      email: customer.email || body.email,
+      phone: customer.phone || body.phone,
+      reference: full.reference,
+      orderId: full.id,
+      items: full.items,
+      payablePesewas: payable,
+      totalPesewas: full.totalPesewas,
+    };
+    queueMail(async () => {
+      await sendMail({ to: payload.email, ...orderPlacedCustomerEmail(payload) });
+      await sendMail({ to: adminInbox(), ...newOrderAdminEmail(payload) });
+    });
+  }
 
   return NextResponse.json({
     orderReference: order.reference,

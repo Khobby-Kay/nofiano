@@ -43,7 +43,6 @@ export default function AdminLoginPage() {
           <button className="btn btn-primary w-full rounded-xl">Login</button>
           {error && <p className="text-sm text-red-700">{error}</p>}
         </form>
-        <p className="mt-4 text-xs text-[#9aa0a6]">Demo: admin@nofiano.com · Nofiano123!</p>
         <Link href="/" className="mt-4 inline-block text-sm font-semibold text-brand">
           Back to store
         </Link>

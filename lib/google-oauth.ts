@@ -3,19 +3,34 @@ import { appUrl } from "@/lib/app-url";
 const STATE_COOKIE = "nofiano_oauth_state";
 
 export function googleConfigured() {
-  return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+  return Boolean(process.env.GOOGLE_CLIENT_ID?.trim() && process.env.GOOGLE_CLIENT_SECRET?.trim());
 }
 
 export { appUrl };
 
-export function googleCallbackUrl() {
-  return `${appUrl()}/api/auth/google/callback`;
+const LOCAL_ORIGINS = new Set(["http://localhost:3000", "http://127.0.0.1:3000"]);
+
+export function allowedOAuthOrigin(origin: string) {
+  const host = origin.replace(/\/$/, "");
+  if (LOCAL_ORIGINS.has(host)) return true;
+  if (host === "https://www.nofiano.com" || host === "https://nofiano.com") return true;
+  try {
+    const url = new URL(host);
+    return url.protocol === "https:" && url.hostname.endsWith(".vercel.app");
+  } catch {
+    return false;
+  }
 }
 
-export function googleAuthUrl(state: string) {
+export function googleCallbackUrl(origin?: string | null) {
+  const base = origin && allowedOAuthOrigin(origin) ? origin.replace(/\/$/, "") : appUrl();
+  return `${base}/api/auth/google/callback`;
+}
+
+export function googleAuthUrl(state: string, origin?: string | null) {
   const params = new URLSearchParams({
     client_id: process.env.GOOGLE_CLIENT_ID || "",
-    redirect_uri: googleCallbackUrl(),
+    redirect_uri: googleCallbackUrl(origin),
     response_type: "code",
     scope: "openid email profile",
     prompt: "select_account",
@@ -44,12 +59,12 @@ export type GoogleProfile = {
   picture?: string;
 };
 
-export async function exchangeGoogleCode(code: string): Promise<GoogleProfile> {
+export async function exchangeGoogleCode(code: string, origin?: string | null): Promise<GoogleProfile> {
   const body = new URLSearchParams({
     code,
     client_id: process.env.GOOGLE_CLIENT_ID || "",
     client_secret: process.env.GOOGLE_CLIENT_SECRET || "",
-    redirect_uri: googleCallbackUrl(),
+    redirect_uri: googleCallbackUrl(origin),
     grant_type: "authorization_code",
   });
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {

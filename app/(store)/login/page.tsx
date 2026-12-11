@@ -74,9 +74,6 @@ function LoginForm() {
             Create an account
           </Link>
         </p>
-        <p className="mt-4 text-xs leading-relaxed text-muted">
-          Demo: ama@nofiano.com or admin@nofiano.com · Nofiano123!
-        </p>
       </div>
     </div>
   );

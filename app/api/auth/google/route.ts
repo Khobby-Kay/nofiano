@@ -8,9 +8,10 @@ export async function GET(req: NextRequest) {
   }
 
   const next = safeNext(req.nextUrl.searchParams.get("next"));
+  const origin = req.nextUrl.origin;
   const nonce = crypto.randomUUID();
   const store = await cookies();
-  store.set(oauthStateCookieName(), JSON.stringify({ nonce, next }), {
+  store.set(oauthStateCookieName(), JSON.stringify({ nonce, next, origin }), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
@@ -18,5 +19,5 @@ export async function GET(req: NextRequest) {
     maxAge: 60 * 10,
   });
 
-  return NextResponse.redirect(googleAuthUrl(nonce));
+  return NextResponse.redirect(googleAuthUrl(nonce, origin));
 }

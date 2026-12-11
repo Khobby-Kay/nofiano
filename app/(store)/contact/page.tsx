@@ -1,4 +1,5 @@
 import { CONTACT } from "@/components/brand";
+import { ContactForm } from "@/components/contact-form";
 
 export const metadata = { title: "Contact" };
 
@@ -25,12 +26,7 @@ export default function ContactPage() {
           </a>
         </div>
       </div>
-      <form className="card space-y-4 p-4 sm:p-6" action={`mailto:${CONTACT.email}`}>
-        <input name="name" placeholder="Name" required autoComplete="name" />
-        <input name="email" type="email" placeholder="Email" required autoComplete="email" />
-        <textarea name="message" rows={5} placeholder="How can we help?" required />
-        <button className="btn btn-primary w-full sm:w-auto">Send</button>
-      </form>
+      <ContactForm />
     </div>
   );
 }

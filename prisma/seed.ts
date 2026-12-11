@@ -661,7 +661,7 @@ async function main() {
     },
   });
 
-  console.log("Seeded Nofiano. Demo logins: admin@nofiano.com / ama@nofiano.com password Nofiano123!");
+  console.log("Seeded Nofiano.");
 }
 
 main()
