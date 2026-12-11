@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT } from "@/components/brand";
 
 export const metadata = {
   title: "Help Center",
@@ -59,6 +60,17 @@ export default function HelpPage() {
           Returns policy
         </Link>
       </div>
+      <p className="mt-4 text-sm text-muted">
+        Need a person? Email{" "}
+        <a href={`mailto:${CONTACT.email}`} className="font-semibold text-brand">
+          {CONTACT.email}
+        </a>{" "}
+        or call{" "}
+        <a href={CONTACT.telHref} className="font-semibold text-brand">
+          {CONTACT.phoneDisplay}
+        </a>
+        .
+      </p>
       <dl className="mt-8 space-y-6">
         {topics.map((t) => (
           <div key={t.id} id={t.id} className="card p-5">

@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { getSession } from "@/lib/auth";
+import { requireSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate, formatMoney } from "@/lib/utils";
 
 export default async function OrdersPage() {
-  const session = await getSession();
-  if (!session) redirect("/login");
+  const session = await requireSession("/account/orders");
   const orders = await db.order.findMany({
     where: { userId: session.id },
     orderBy: { createdAt: "desc" },

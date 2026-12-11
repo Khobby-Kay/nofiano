@@ -1,4 +1,4 @@
-import { Logo } from "@/components/brand";
+import { CONTACT, Logo } from "@/components/brand";
 
 export const metadata = { title: "About Nofiano" };
 
@@ -16,6 +16,15 @@ export default function AboutPage() {
       <p className="mt-4 text-muted">
         A crate of tomatoes is not treated like a container of appliances, and a custom sourcing
         request is quoted before anyone pays.
+      </p>
+      <p className="mt-6 text-sm">
+        <a href={`mailto:${CONTACT.email}`} className="font-semibold text-brand">
+          {CONTACT.email}
+        </a>
+        {" · "}
+        <a href={CONTACT.telHref} className="font-semibold text-brand">
+          {CONTACT.phoneDisplay}
+        </a>
       </p>
     </div>
   );

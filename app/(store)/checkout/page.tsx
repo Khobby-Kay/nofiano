@@ -21,9 +21,8 @@ export default async function CheckoutPage() {
   return (
     <div className="container-page py-4 md:py-10">
       <h1 className="text-xl font-extrabold md:text-2xl">Checkout</h1>
-      <p className="mt-2 max-w-2xl text-muted">
-        Guest checkout is available. Ready-stock, pre-order and Farm Fresh items stay on one parent
-        order, with separate fulfilment groups.
+      <p className="mt-1 max-w-2xl text-sm text-muted md:mt-2 md:text-base">
+        Guest checkout is available. Ready-stock, pre-order and Farm Fresh stay on one order.
       </p>
       <CheckoutForm
         zones={zones}

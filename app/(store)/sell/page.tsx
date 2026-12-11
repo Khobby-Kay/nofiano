@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT } from "@/components/brand";
 import { PhotoHero } from "@/components/photo-hero";
 
 export const metadata = {
@@ -28,7 +29,15 @@ export default function SellPage() {
         ))}
       </div>
       <p className="mt-8 text-sm">
-        Email <a href="mailto:partners@nofiano.com">partners@nofiano.com</a> or{" "}
+        Email{" "}
+        <a href={`mailto:${CONTACT.email}`} className="font-semibold text-brand">
+          {CONTACT.email}
+        </a>{" "}
+        or call{" "}
+        <a href={CONTACT.telHref} className="font-semibold text-brand">
+          {CONTACT.phoneDisplay}
+        </a>
+        . You can also{" "}
         <Link href="/contact" className="text-brand">
           contact the team
         </Link>

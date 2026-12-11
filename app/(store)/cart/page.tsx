@@ -47,7 +47,7 @@ export default function CartPage() {
                 )}
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <input
-                    className="w-20"
+                    className="w-20 min-h-11"
                     type="number"
                     min={item.minOrderQty}
                     value={item.quantity}
@@ -73,7 +73,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="container-page grid gap-4 py-4 md:py-6 lg:grid-cols-[1fr_320px]">
+    <div className="container-page grid gap-4 py-4 max-md:pb-24 md:py-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-3">
         <h1 className="text-2xl font-extrabold">Cart ({items.length})</h1>
         <Group title="Ready stock & branding" note="Packed from current inventory / print shop." list={ready} />
@@ -91,7 +91,7 @@ export default function CartPage() {
           list={farm}
         />
       </div>
-      <aside className="card h-fit p-5 max-md:sticky max-md:bottom-[calc(var(--tab-h)+var(--safe-bottom))] max-md:z-20">
+      <aside className="card h-fit p-5">
         <p className="flex justify-between">
           <span>Subtotal</span>
           <span className="font-bold">{formatMoney(totals.subtotal)}</span>
@@ -106,10 +106,19 @@ export default function CartPage() {
             <span>{formatMoney(totals.balance)}</span>
           </p>
         )}
-        <Link href="/checkout" className="btn btn-primary mt-6 w-full">
+        <Link href="/checkout" className="btn btn-primary mt-6 w-full max-md:!hidden">
           Checkout
         </Link>
       </aside>
+      <div className="sticky-buy">
+        <div className="min-w-0">
+          <p className="truncate text-[11px] text-muted">Due now</p>
+          <p className="text-base font-extrabold leading-none">{formatMoney(totals.dueNow)}</p>
+        </div>
+        <Link href="/checkout" className="btn btn-primary min-h-11 flex-1">
+          Checkout
+        </Link>
+      </div>
     </div>
   );
 }

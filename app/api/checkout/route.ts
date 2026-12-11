@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { getSession } from "@/lib/auth";
+import { appUrl } from "@/lib/app-url";
 import { lineDue, type CartItem } from "@/lib/cart";
 import { initializePaystack } from "@/lib/payments";
 import { orderReference, paymentReference } from "@/lib/utils";
@@ -185,7 +186,7 @@ export async function POST(req: Request) {
     return created;
   });
 
-  const origin = process.env.APP_URL || "http://localhost:3000";
+  const origin = appUrl();
   const pay = await initializePaystack({
     email: body.email,
     amountPesewas: payable,

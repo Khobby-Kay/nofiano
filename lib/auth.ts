@@ -1,5 +1,6 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { db } from "./db";
 import type { Role } from "@prisma/client";
@@ -68,6 +69,12 @@ export async function requireUser() {
   const user = await getSession();
   if (!user) return null;
   return db.user.findUnique({ where: { id: user.id } });
+}
+
+export async function requireSession(next = "/account") {
+  const session = await getSession();
+  if (!session) redirect(`/login?next=${encodeURIComponent(next)}`);
+  return session;
 }
 
 export function isStaff(role: Role) {

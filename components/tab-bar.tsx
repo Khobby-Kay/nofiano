@@ -45,10 +45,11 @@ const tabs: Tab[] = [
   },
 ];
 
-export function TabBar() {
+export function TabBar({ signedIn = false }: { signedIn?: boolean }) {
   const pathname = usePathname();
   const { count } = useCart();
   const [keyboard, setKeyboard] = useState(false);
+  const youHref = signedIn ? "/account" : "/login";
 
   useEffect(() => {
     const standalone =
@@ -73,12 +74,13 @@ export function TabBar() {
       aria-label="Primary"
     >
       {tabs.map((tab) => {
+        const href = tab.href === "/account" ? youHref : tab.href;
         const active = tab.match(pathname);
         const Icon = tab.Icon;
         return (
           <Link
             key={tab.href}
-            href={tab.href}
+            href={href}
             className={cn("tab-item", active && "is-active", tab.featured && "is-featured")}
             aria-current={active ? "page" : undefined}
           >

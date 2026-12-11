@@ -14,7 +14,8 @@ export function WishlistButton({ productId }: { productId: string }) {
       body: JSON.stringify({ productId }),
     });
     if (res.status === 401) {
-      window.location.href = "/login";
+      const next = `${window.location.pathname}${window.location.search}`;
+      window.location.href = `/login?next=${encodeURIComponent(next)}`;
       return;
     }
     const json = await res.json();
@@ -27,7 +28,7 @@ export function WishlistButton({ productId }: { productId: string }) {
     <button
       type="button"
       onClick={toggle}
-      className="inline-flex items-center gap-1 text-sm text-muted hover:text-brand"
+      className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-brand"
       aria-label="Save item"
     >
       <Heart size={16} className={saved ? "fill-brand text-brand" : ""} />

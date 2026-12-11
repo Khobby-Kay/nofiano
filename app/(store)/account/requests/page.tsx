@@ -1,11 +1,9 @@
-import { redirect } from "next/navigation";
-import { getSession } from "@/lib/auth";
+import { requireSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate, formatMoney } from "@/lib/utils";
 
 export default async function RequestsPage() {
-  const session = await getSession();
-  if (!session) redirect("/login");
+  const session = await requireSession("/account/requests");
   const requests = await db.sourcingRequest.findMany({
     where: { userId: session.id },
     include: { quotations: true },

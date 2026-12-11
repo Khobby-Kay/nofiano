@@ -1,12 +1,11 @@
-import { notFound, redirect } from "next/navigation";
-import { getSession } from "@/lib/auth";
+import { notFound } from "next/navigation";
+import { requireSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatMoney, shipmentStatusLabel } from "@/lib/utils";
 
 export default async function OrderDetailPage({ params }: { params: Promise<{ reference: string }> }) {
-  const session = await getSession();
-  if (!session) redirect("/login");
   const { reference } = await params;
+  const session = await requireSession(`/account/orders/${reference}`);
   const order = await db.order.findUnique({
     where: { reference },
     include: {

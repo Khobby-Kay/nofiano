@@ -8,7 +8,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Missing fields" }, { status: 400 });
   }
   const exists = await db.user.findUnique({ where: { email: String(email).toLowerCase() } });
-  if (exists) return NextResponse.json({ error: "Email already registered" }, { status: 400 });
+  if (exists) {
+    const message = exists.googleId
+      ? "This email already uses Google. Continue with Google."
+      : "Email already registered";
+    return NextResponse.json({ error: message }, { status: 400 });
+  }
   const user = await db.user.create({
     data: {
       name,

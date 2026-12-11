@@ -1,11 +1,9 @@
-import { redirect } from "next/navigation";
-import { getSession } from "@/lib/auth";
+import { requireSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatMoney, shipmentStatusLabel } from "@/lib/utils";
 
 export default async function PreOrdersPage() {
-  const session = await getSession();
-  if (!session) redirect("/login");
+  const session = await requireSession("/account/pre-orders");
   const groups = await db.fulfilmentGroup.findMany({
     where: { type: "PRE_ORDER", order: { userId: session.id } },
     include: { order: true, shipment: true, items: true },

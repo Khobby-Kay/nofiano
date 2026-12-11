@@ -328,6 +328,10 @@ textarea:focus {
   min-height: 70vh;
 }
 
+.store-main.is-auth {
+  min-height: 0;
+}
+
 .site-footer {
   padding-bottom: calc(var(--tab-h) + var(--safe-bottom) + 0.5rem);
 }

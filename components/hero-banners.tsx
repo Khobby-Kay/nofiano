@@ -31,7 +31,7 @@ const slides: Slide[] = [
     cta: "Shop now",
     image: "/hero/fashion-people.jpg",
     tone: "brand",
-    focus: "object-[center_20%]",
+    focus: "object-[center_12%] sm:object-[center_18%]",
   },
   {
     href: "/request",
@@ -43,7 +43,7 @@ const slides: Slide[] = [
     cta: "Request now",
     image: "/hero/sourcing.jpg",
     tone: "ink",
-    focus: "object-center",
+    focus: "object-[center_45%]",
   },
   {
     href: "/flash-sales",
@@ -67,7 +67,7 @@ const slides: Slide[] = [
     cta: "Shop phones",
     image: "/hero/phones.jpg",
     tone: "ink",
-    focus: "object-center",
+    focus: "object-[center_40%]",
   },
   {
     href: "/farm-fresh",
@@ -104,6 +104,10 @@ export function HeroBanners() {
 
   const slide = slides[i];
 
+  function go(n: number) {
+    setI((n + slides.length) % slides.length);
+  }
+
   return (
     <div
       className="relative overflow-hidden rounded bg-white"
@@ -114,27 +118,29 @@ export function HeroBanners() {
       }}
       onTouchEnd={(e) => {
         const dx = e.changedTouches[0].clientX - startX.current;
-        if (dx > 40) setI((n) => (n - 1 + slides.length) % slides.length);
-        if (dx < -40) setI((n) => (n + 1) % slides.length);
+        if (dx > 40) go(i - 1);
+        if (dx < -40) go(i + 1);
       }}
     >
-      <div className="grid grid-cols-[1.2fr_0.9fr] sm:grid-cols-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2">
         <div
           className={cn(
-            "relative z-10 flex min-h-[210px] flex-col justify-center px-4 py-5 text-white sm:min-h-[260px] sm:px-8 md:min-h-[332px] md:px-10",
+            "relative z-10 order-2 flex flex-col justify-center px-4 py-3.5 text-white sm:order-1 sm:min-h-[260px] sm:px-8 sm:py-5 md:min-h-[332px] md:px-10",
             panel[slide.tone],
           )}
         >
           <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] sm:text-xs">{slide.brand}</p>
-          <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.22em] text-white/80 sm:text-xs">{slide.kicker}</p>
-          <h2 className="mt-1 text-[1.55rem] leading-[0.95] font-extrabold sm:text-4xl md:text-[2.75rem] md:leading-[0.95]">
+          <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/80 sm:mt-2 sm:text-xs">
+            {slide.kicker}
+          </p>
+          <h2 className="mt-1 text-[1.45rem] leading-[1.05] font-extrabold sm:text-4xl md:text-[2.75rem] md:leading-[0.95]">
             {slide.title}
           </h2>
-          {slide.offer ? <p className="mt-3 text-xs font-semibold text-white/90">{slide.offer}</p> : null}
+          {slide.offer ? <p className="mt-2 text-xs font-semibold text-white/90 sm:mt-3">{slide.offer}</p> : null}
           {slide.fine ? <p className="mt-1 text-[10px] text-white/65 sm:text-[11px]">{slide.fine}</p> : null}
           <Link
             href={slide.href}
-            className="mt-3 inline-flex w-fit items-center gap-1 text-sm font-bold underline decoration-white/70 underline-offset-4 sm:mt-4"
+            className="mt-3 inline-flex min-h-11 w-fit items-center gap-1 text-sm font-bold underline decoration-white/70 underline-offset-4 sm:mt-4 sm:min-h-0"
           >
             {slide.cta} →
           </Link>
@@ -145,7 +151,7 @@ export function HeroBanners() {
             )}
           />
         </div>
-        <div className="relative min-h-[210px] sm:min-h-[260px] md:min-h-[332px]">
+        <div className="relative order-1 aspect-[2/1] min-h-[10.5rem] sm:order-2 sm:aspect-auto sm:min-h-[260px] md:min-h-[332px]">
           <Image
             key={slide.image}
             src={slide.image}
@@ -153,11 +159,24 @@ export function HeroBanners() {
             fill
             className={cn("object-cover", slide.focus ?? "object-center")}
             priority
-            sizes="(max-width: 768px) 50vw, 50vw"
+            sizes="(max-width: 639px) 100vw, 50vw"
           />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/35 to-transparent sm:hidden" />
+          <div className="absolute bottom-3 left-0 right-0 z-10 flex items-center justify-center gap-1.5 sm:bottom-4 sm:justify-end sm:pr-4">
+            {slides.map((s, n) => (
+              <button
+                key={s.href}
+                type="button"
+                aria-label={`Show slide ${n + 1}`}
+                aria-current={n === i}
+                className={cn("h-2 min-w-2 rounded-full transition-all", n === i ? "w-5 bg-white" : "w-2 bg-white/70")}
+                onClick={() => setI(n)}
+              />
+            ))}
+          </div>
         </div>
       </div>
-      <p className="pointer-events-none absolute bottom-3 left-4 z-10 text-[10px] font-semibold tracking-[0.18em] text-white/55 sm:left-6">
+      <p className="pointer-events-none absolute bottom-3 left-6 z-10 hidden text-[10px] font-semibold tracking-[0.18em] text-white/55 sm:block">
         {String(i + 1).padStart(2, "0")}
         <span className="mx-1 text-white/30">/</span>
         {String(slides.length).padStart(2, "0")}

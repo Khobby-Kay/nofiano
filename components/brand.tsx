@@ -9,6 +9,14 @@ export const BRAND = {
   navy: "#0F182C",
 };
 
+export const CONTACT = {
+  email: "info@nofiano.com",
+  phone: "05444922619",
+  phoneDisplay: "054 449 22619",
+  telHref: "tel:+2335444922619",
+  whatsappHref: "https://wa.me/2335444922619",
+};
+
 export function NofianoMark({
   className,
   light = false,

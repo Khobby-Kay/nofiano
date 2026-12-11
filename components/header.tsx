@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ChevronDown,
   Heart,
@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { FormEvent, useState } from "react";
-import { Logo } from "./brand";
+import { CONTACT, Logo } from "./brand";
 import { useCart } from "./cart-provider";
 
 const topLinks = [
@@ -42,10 +42,12 @@ const cats = [
 export function Header({ userName }: { userName?: string | null }) {
   const { count } = useCart();
   const router = useRouter();
+  const pathname = usePathname();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const isAuth = pathname === "/login" || pathname === "/register";
 
   function search(e: FormEvent) {
     e.preventDefault();
@@ -89,22 +91,24 @@ export function Header({ userName }: { userName?: string | null }) {
             )}
           </Link>
         </div>
-        <form onSubmit={search} className="px-3 pb-2 md:hidden">
-          <label className="mobile-search">
-            <Search size={16} className="text-muted" />
-            <input
-              name="q"
-              type="search"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search Nofiano"
-              enterKeyHint="search"
-              autoCapitalize="none"
-              autoCorrect="off"
-              autoComplete="off"
-            />
-          </label>
-        </form>
+        {!isAuth && (
+          <form onSubmit={search} className="px-3 pb-2 md:hidden">
+            <label className="mobile-search">
+              <Search size={16} className="text-muted" />
+              <input
+                name="q"
+                type="search"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Search Nofiano"
+                enterKeyHint="search"
+                autoCapitalize="none"
+                autoCorrect="off"
+                autoComplete="off"
+              />
+            </label>
+          </form>
+        )}
 
         <div className="container-page hidden items-center gap-4 py-3 md:flex">
           <button className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
@@ -138,7 +142,7 @@ export function Header({ userName }: { userName?: string | null }) {
               <div className="absolute right-0 top-full z-50 mt-1 w-52 rounded bg-white p-2 shadow-lg">
                 {!userName && (
                   <Link
-                    href="/login"
+                    href={isAuth ? "/login" : `/login?next=${encodeURIComponent(pathname)}`}
                     className="btn btn-primary mb-2 w-full normal-case"
                     onClick={() => setAccountOpen(false)}
                   >
@@ -217,7 +221,11 @@ export function Header({ userName }: { userName?: string | null }) {
               </button>
             </div>
             <nav className="mt-5 grid grid-cols-2 gap-2 text-sm font-semibold">
-              <Link href={userName ? "/account" : "/login"} className="rounded-xl bg-sand px-3 py-3" onClick={() => setOpen(false)}>
+              <Link
+                href={userName ? "/account" : isAuth ? "/login" : `/login?next=${encodeURIComponent(pathname)}`}
+                className="rounded-xl bg-sand px-3 py-3"
+                onClick={() => setOpen(false)}
+              >
                 {userName ? "Account" : "Sign in"}
               </Link>
               <Link href="/account/wishlist" className="rounded-xl bg-sand px-3 py-3" onClick={() => setOpen(false)}>
@@ -230,6 +238,14 @@ export function Header({ userName }: { userName?: string | null }) {
                 Help
               </Link>
             </nav>
+            <div className="mt-5 space-y-1 text-sm">
+              <a href={`mailto:${CONTACT.email}`} className="block rounded-xl px-3 py-3 hover:bg-sand">
+                {CONTACT.email}
+              </a>
+              <a href={CONTACT.telHref} className="block rounded-xl px-3 py-3 hover:bg-sand">
+                {CONTACT.phoneDisplay}
+              </a>
+            </div>
             <p className="mt-6 text-xs font-bold uppercase text-muted">Categories</p>
             <nav className="mt-3 grid gap-1 text-sm">
               {cats.map(([label, href]) => (

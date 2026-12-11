@@ -1,9 +1,11 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
+import Link from "next/link";
 import { useCart } from "./cart-provider";
 import { cartTotals, clearCart, groupCart } from "@/lib/cart";
 import { formatMoney } from "@/lib/utils";
+import { AuthDivider, GoogleSignIn } from "@/components/google-sign-in";
 
 type Zone = { id: string; name: string; feePesewas: number };
 type Pickup = { id: string; name: string; address: string };
@@ -79,13 +81,50 @@ export function CheckoutForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
+    <form onSubmit={onSubmit} className="mt-6 grid gap-6 max-md:pb-24 lg:grid-cols-[1fr_320px] lg:gap-8">
       <div className="space-y-5">
+        {!user && (
+          <div className="card space-y-3 p-4 sm:p-5">
+            <h2 className="font-medium">Sign in for faster checkout</h2>
+            <p className="text-sm text-muted">
+              Save your details and track orders. You can still check out as a guest below.
+            </p>
+            <GoogleSignIn next="/checkout" />
+            <AuthDivider />
+            <p className="text-sm">
+              Prefer email?{" "}
+              <Link href="/login?next=/checkout" className="font-semibold text-brand">
+                Sign in
+              </Link>
+              {" · "}
+              <Link href="/register?next=/checkout" className="font-semibold text-brand">
+                Create an account
+              </Link>
+            </p>
+          </div>
+        )}
         <div className="card space-y-3 p-4 sm:p-5">
           <h2 className="font-medium">Contact</h2>
-          <input name="name" required defaultValue={user?.name ?? ""} placeholder="Full name" />
-          <input name="email" type="email" required defaultValue={user?.email ?? ""} placeholder="Email" />
-          <input name="phone" required defaultValue={user?.phone ?? ""} placeholder="Phone / WhatsApp" />
+          <input name="name" required defaultValue={user?.name ?? ""} placeholder="Full name" autoComplete="name" />
+          <input
+            name="email"
+            type="email"
+            required
+            defaultValue={user?.email ?? ""}
+            placeholder="Email"
+            autoComplete="email"
+            inputMode="email"
+            autoCapitalize="none"
+          />
+          <input
+            name="phone"
+            type="tel"
+            required
+            defaultValue={user?.phone ?? ""}
+            placeholder="Phone / WhatsApp"
+            autoComplete="tel"
+            inputMode="tel"
+          />
         </div>
         <div className="card space-y-3 p-4 sm:p-5">
           <h2 className="font-medium">Delivery</h2>
@@ -103,10 +142,22 @@ export function CheckoutForm({
                   </option>
                 ))}
               </select>
-              <input name="line1" required placeholder="Street address" defaultValue={user?.addresses[0]?.line1} />
+              <input
+                name="line1"
+                required
+                placeholder="Street address"
+                defaultValue={user?.addresses[0]?.line1}
+                autoComplete="street-address"
+              />
               <div className="grid gap-3 md:grid-cols-2">
-                <input name="city" required placeholder="City" defaultValue={user?.addresses[0]?.city ?? "Accra"} />
-                <input name="region" required placeholder="Region" defaultValue="Greater Accra" />
+                <input
+                  name="city"
+                  required
+                  placeholder="City"
+                  defaultValue={user?.addresses[0]?.city ?? "Accra"}
+                  autoComplete="address-level2"
+                />
+                <input name="region" required placeholder="Region" defaultValue="Greater Accra" autoComplete="address-level1" />
               </div>
             </>
           )}
@@ -134,7 +185,7 @@ export function CheckoutForm({
           <textarea name="notes" rows={3} placeholder="Preparation notes, e.g. dress chicken, extra pepper" />
         </div>
       </div>
-      <aside className="card h-fit space-y-3 p-5 max-md:sticky max-md:bottom-[calc(var(--tab-h)+var(--safe-bottom))] max-md:z-20">
+      <aside className="card h-fit space-y-3 p-4 sm:p-5">
         <p className="flex justify-between text-sm">
           <span>Due now</span>
           <span>{formatMoney(totals.dueNow)}</span>
@@ -154,7 +205,7 @@ export function CheckoutForm({
           <span>Payable now</span>
           <span>{formatMoney(payable)}</span>
         </p>
-        <button className="btn btn-primary w-full" disabled={busy}>
+        <button className="btn btn-primary w-full max-md:!hidden" disabled={busy}>
           {busy ? "Processing…" : "Pay securely"}
         </button>
         {error && <p className="text-sm text-red-700">{error}</p>}
@@ -162,6 +213,15 @@ export function CheckoutForm({
           Payment is confirmed on the server with the payment provider. Returning to a success page is not enough.
         </p>
       </aside>
+      <div className="sticky-buy">
+        <div className="min-w-0">
+          <p className="truncate text-[11px] text-muted">Payable now</p>
+          <p className="text-base font-extrabold leading-none">{formatMoney(payable)}</p>
+        </div>
+        <button type="submit" disabled={busy} className="btn btn-primary min-h-11 flex-1">
+          {busy ? "Processing…" : "Pay securely"}
+        </button>
+      </div>
     </form>
   );
 }

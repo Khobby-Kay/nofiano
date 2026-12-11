@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "./brand";
+import { CONTACT, Logo } from "./brand";
 import { NewsletterForm } from "./newsletter-form";
 import { KaytechCredit } from "./kaytech-credit";
 
@@ -47,7 +47,21 @@ const columns = [
   },
 ];
 
-export function Footer() {
+export function Footer({ compact = false }: { compact?: boolean }) {
+  if (compact) {
+    return (
+      <>
+        <footer className="mt-6 bg-[#0f182c] text-white">
+          <div className="container-page flex flex-col gap-2 py-4 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
+            <p>© {new Date().getFullYear()} Nofiano. All rights reserved.</p>
+            <KaytechCredit />
+          </div>
+        </footer>
+        <div className="h-[calc(var(--tab-h)+var(--safe-bottom))] md:hidden" aria-hidden />
+      </>
+    );
+  }
+
   return (
     <footer className="site-footer mt-6 bg-[#0f182c] text-white md:mt-8">
       <div className="bg-[#17233a]">
@@ -64,7 +78,15 @@ export function Footer() {
         <p className="mt-3 max-w-xs text-sm text-white/70">
           Ghana&apos;s marketplace for everyday shopping, custom branding, farm produce and Global Sourcing.
         </p>
-        <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-white/80">
+        <div className="mt-4 space-y-1 text-sm text-white/80">
+          <a href={`mailto:${CONTACT.email}`} className="block min-h-11 py-2">
+            {CONTACT.email}
+          </a>
+          <a href={CONTACT.telHref} className="block min-h-11 py-2">
+            {CONTACT.phoneDisplay}
+          </a>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-white/80">
           <Link href="/help">Help Center</Link>
           <Link href="/track-order">Track order</Link>
           <Link href="/sell">Sell on Nofiano</Link>
@@ -78,6 +100,14 @@ export function Footer() {
           <Logo light withTagline />
           <p className="mt-4 max-w-xs text-sm text-white/70">
             Ghana&apos;s marketplace for everyday shopping, custom branding, farm produce and Global Sourcing.
+          </p>
+          <p className="mt-4 space-y-1 text-sm text-white/80">
+            <a href={`mailto:${CONTACT.email}`} className="block hover:text-brand">
+              {CONTACT.email}
+            </a>
+            <a href={CONTACT.telHref} className="block hover:text-brand">
+              {CONTACT.phoneDisplay}
+            </a>
           </p>
           <p className="mt-4 text-xs uppercase tracking-wider text-white/50">We accept</p>
           <p className="mt-1 text-sm text-white/80">MTN MoMo · Telecel Cash · Visa · Mastercard · Paystack</p>

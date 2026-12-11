@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/auth";
+import { requireSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatMoney } from "@/lib/utils";
 
 export const metadata = { title: "My account" };
 
 export default async function AccountPage() {
-  const session = await getSession();
-  if (!session) redirect("/login");
+  const session = await requireSession("/account");
   const user = await db.user.findUnique({
     where: { id: session.id },
     include: {
@@ -30,7 +29,7 @@ export default async function AccountPage() {
           <button className="btn btn-ghost">Sign out</button>
         </form>
       </div>
-      <div className="mt-6 grid gap-3 md:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           ["Orders", "/account/orders"],
           ["Pre-orders", "/account/pre-orders"],
@@ -41,7 +40,7 @@ export default async function AccountPage() {
           ["Profile", "/account/profile"],
           ["Track order", "/track-order"],
         ].map(([label, href]) => (
-          <Link key={href} href={href} className="card p-4 font-medium hover:text-brand">
+          <Link key={href} href={href} className="card flex min-h-14 items-center p-4 font-medium hover:text-brand">
             {label}
           </Link>
         ))}
