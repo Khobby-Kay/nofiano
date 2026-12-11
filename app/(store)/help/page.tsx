@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CONTACT } from "@/components/brand";
+import { PaymentLogos } from "@/components/payment-logos";
 
 export const metadata = {
   title: "Help Center",
@@ -15,7 +16,7 @@ const topics = [
   {
     id: "payments",
     title: "What payment methods do you accept?",
-    body: "Nofiano Pay uses Paystack for MTN MoMo, Telecel Cash, AT Money, Visa and Mastercard once keys are live. Until then, demo checkout verifies on the server. We do not confirm payment from a success page alone.",
+    body: "Pay at checkout with mobile money or card. Nofiano Pay is processed securely and confirmed on the server — returning to a success page is not enough.",
   },
   {
     id: "delivery",
@@ -76,6 +77,7 @@ export default function HelpPage() {
           <div key={t.id} id={t.id} className="card p-5">
             <dt className="font-semibold">{t.title}</dt>
             <dd className="mt-2 text-sm text-muted">{t.body}</dd>
+            {t.id === "payments" ? <PaymentLogos className="mt-3" /> : null}
           </div>
         ))}
       </dl>

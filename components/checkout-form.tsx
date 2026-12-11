@@ -6,6 +6,7 @@ import { useCart } from "./cart-provider";
 import { cartTotals, clearCart, groupCart } from "@/lib/cart";
 import { formatMoney } from "@/lib/utils";
 import { AuthDivider, GoogleSignIn } from "@/components/google-sign-in";
+import { PaymentLogos } from "@/components/payment-logos";
 
 type Zone = { id: string; name: string; feePesewas: number };
 type Pickup = { id: string; name: string; address: string };
@@ -208,6 +209,7 @@ export function CheckoutForm({
         <button className="btn btn-primary w-full max-md:!hidden" disabled={busy}>
           {busy ? "Processing…" : "Pay securely"}
         </button>
+        <PaymentLogos className="justify-center pt-1" />
         {error && <p className="text-sm text-red-700">{error}</p>}
         <p className="text-xs text-muted">
           Payment is confirmed on the server with the payment provider. Returning to a success page is not enough.

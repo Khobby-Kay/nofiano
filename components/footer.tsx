@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CONTACT, Logo } from "./brand";
 import { NewsletterForm } from "./newsletter-form";
 import { KaytechCredit } from "./kaytech-credit";
+import { PaymentLogos } from "./payment-logos";
 
 const columns = [
   {
@@ -93,7 +94,7 @@ export function Footer({ compact = false }: { compact?: boolean }) {
           <Link href="/about">About us</Link>
         </div>
         <p className="mt-5 text-xs uppercase tracking-wider text-white/50">We accept</p>
-        <p className="mt-1 text-sm text-white/80">MTN MoMo · Telecel Cash · Visa · Mastercard · Paystack</p>
+        <PaymentLogos className="mt-2" />
       </div>
       <div className="container-page hidden gap-10 py-12 sm:grid-cols-2 md:grid lg:grid-cols-5">
         <div>
@@ -110,7 +111,7 @@ export function Footer({ compact = false }: { compact?: boolean }) {
             </a>
           </p>
           <p className="mt-4 text-xs uppercase tracking-wider text-white/50">We accept</p>
-          <p className="mt-1 text-sm text-white/80">MTN MoMo · Telecel Cash · Visa · Mastercard · Paystack</p>
+          <PaymentLogos className="mt-2" />
         </div>
         {columns.map((col) => (
           <div key={col.title}>
